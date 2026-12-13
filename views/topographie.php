@@ -67,7 +67,7 @@
                                                     <div class="col-md-8">
                                                         <h3>Demande de renseignement ou devis ?</h3>
                                                     </div>
-                                                    <div class="col-md-4"><a href="contact" class="btn flat-btn  transparent-btn  ajax">Conatctez-Nous</a> </div>
+                                                    <div class="col-md-4"><a href="contact" class="btn flat-btn  transparent-btn  ajax">Contactez-nous</a> </div>
                                                 </div>
                                             </div>
                                         </section>
@@ -79,58 +79,7 @@
                                     </div>
                                     <div class="clearfix"></div>
                                     <!--grid-carousel-wrap -->
-                                    <div class="grid-carousel-wrap fl-wrap">
-                                        <div class="grid-carousel2 fl-wrap">
-                                            <div class="swiper-container">
-                                                <div class="swiper-wrapper">
-                                                    <!-- fet_pr-carousel-box  --> 
-                                                    <div class="swiper-slide">
-                                                        <div class="grid-item-holder">
-                                                            <img  src="images/folio/14.jpg"    alt="">
-                                                            <div class="grid-det">
-                                                                <div class="grid-det_category"><a href="#">Architecture</a> <a href="#">Interior</a></div>
-                                                                <div class="grid-det-item">
-                                                                    <a href="portfolio-single.html" class="ajax grid-det_link">Theatre de Stoep  </a>
-                                                                </div>
-                                                                <a href="images/folio/14.jpg" class="grid-media-zoom   image-popup"><i class="far fa-search"></i></a>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <!-- fet_pr-carousel-box end -->
-                                                    <!-- fet_pr-carousel-box  --> 
-                                                    <div class="swiper-slide">
-                                                        <div class="grid-item-holder">
-                                                            <img  src="images/folio/17.jpg"    alt="">
-                                                            <div class="grid-det">
-                                                                <div class="grid-det_category"><a href="#">Architecture</a> <a href="#">Interior</a></div>
-                                                                <div class="grid-det-item">
-                                                                    <a href="portfolio-single.html" class="ajax grid-det_link">Theatre de Stoep  </a>
-                                                                </div>
-                                                                <a href="images/folio/17.jpg" class="grid-media-zoom   image-popup"><i class="far fa-search"></i></a>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <!-- fet_pr-carousel-box end -->
-                                                    <!-- fet_pr-carousel-box  --> 
-                                                    <div class="swiper-slide">
-                                                        <div class="grid-item-holder">
-                                                            <img  src="images/folio/15.jpg"    alt="">
-                                                            <div class="grid-det">
-                                                                <div class="grid-det_category"><a href="#">Architecture</a> <a href="#">Interior</a></div>
-                                                                <div class="grid-det-item">
-                                                                    <a href="portfolio-single.html" class="ajax grid-det_link">Theatre de Stoep  </a>
-                                                                </div>
-                                                                <a href="images/folio/15.jpg" class="grid-media-zoom   image-popup"><i class="far fa-search"></i></a>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <!-- fet_pr-carousel-box end --> 													
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="gc-slider-cont  cc-next"><i class="fal fa-angle-right"></i></div>
-                                        <div class="gc-slider-cont   cc-prev"><i class="fal fa-angle-left"></i></div>
-                                    </div>
+                                    <?php include(__DIR__ . '/partials/service_projects_carousel.php'); ?>
                                     <!--grid-carousel-wrap end -->							
                                     <div class="clearfix"></div>
                                     <div class="section-number">

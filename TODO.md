@@ -14,9 +14,9 @@ Source : [correction/mae saisie.pdf](correction/mae%20saisie.pdf) & [correction/
 - [x] Relier la section Conseils depuis la page d'accueil (`views/home.php`).
 
 ## 2. Suppression des textes de démonstration & coquilles
-- [ ] Supprimer les `Lorem ipsum` et faux profils d'équipe (`David Gray`, `Alica Limishko`, `Olivia Edminton`, `Kevin Brunt`, numéro `03.` dupliqué) dans `views/home.php` et `views/service.php`.
-- [ ] Supprimer les réalisations factices (`Theatre de Stoep`, `Architecture`, `Interior`, `portfolio-single.html`) dans `views/conseils.php`, `views/urbanisme.php`, `views/topographie.php`, `views/bornage.php`, `views/prestation.php` et les remplacer par des liens/projets réels.
-- [ ] Corriger les coquilles visibles (`Présentaion` → `Présentation`, `Conatctez-Nous` → `Contactez-nous`).
+- [x] Supprimer les `Lorem ipsum` et faux profils d'équipe (`David Gray`, `Alica Limishko`, `Olivia Edminton`, `Kevin Brunt`, numéro `03.` dupliqué) dans `views/home.php` et `views/service.php`.
+- [x] Supprimer les réalisations factices (`Theatre de Stoep`, `Architecture`, `Interior`, `portfolio-single.html`) dans `views/conseils.php`, `views/urbanisme.php`, `views/topographie.php`, `views/bornage.php`, `views/prestation.php` et les remplacer par des liens/projets réels.
+- [x] Corriger les coquilles visibles (`Présentaion` → `Présentation`, `Conatctez-Nous` → `Contactez-nous`).
 
 ## 3. Visibilité réseaux sociaux, accès rapide contacts & RCCM
 - [ ] Remplacer les mentions textuelles `Fb`, `In`, `Wa` dans `views/footer.php` par de vrais logos/icônes cliquables (Facebook, Instagram, LinkedIn, WhatsApp).

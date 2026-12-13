@@ -12,7 +12,6 @@
                                                 <div class="fs-slider_align_title">
                                                     <div class="hhw_header" style="display:none">Bienvenue sur le site de DjoKhouse SCI</div>
                                                     <h2><a href="#sec1" class="custom-scroll-link"><?= __("hero_slide1_title") ?></a></h2>
-                                                    <p  style="display:none">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas in pulvinar neque. Nulla finibus lobortis pulvinar. </p>
                                                     <div class="clearfix"></div>
                                                     <a href="#sec1" class="hero_btn custom-scroll-link"><?= __("btn_more") ?></a>
                                                 </div>
@@ -25,7 +24,6 @@
                                                 <div class="fs-slider_align_title">
                                                    
                                                     <h2><a href="portfolio" class="ajax"><?= __("hero_slide2_title") ?></a></h2>
-                                                    <p  style="display:none">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas in pulvinar neque. Nulla finibus lobortis pulvinar. </p>
                                                     <div class="clearfix"></div>
                                                     <a href="projetdetail" class="hero_btn ajax"><?= __("btn_details") ?></a>
                                                 </div>
@@ -409,102 +407,6 @@
                                             <p>Une équipe pluridisciplinaire pour mieux vous servir sur tous les domaines d'activité du cabinet. </p>
 
                                               <p>  Des compétences et une expérience qui nous rendent leader dans notre domaine et mis à la disposition de nos clients. </p>
-                                            
-                                          
-                                        </div>
-                                        <div class="row" style="display:none">
-                                            <!-- team-box   --> 
-                                            <div class="col-md-6">
-                                                <div class="team-box">
-                                                    <div class="team-photo">
-                                                        <div class="overlay"></div>
-                                                        <img src="images/team/1.jpg" alt="" class="respimg"> 	
-                                                        <ul class="team-social">
-                                                            <li><a href="#" target="_blank">Fb</a></li>
-                                                            <li><a href="#" target="_blank">In</a></li>
-                                                            <li><a href="#" target="_blank">Tw</a></li>
-                                                            <li><a href="#" target="_blank">Vk</a></li>
-                                                        </ul>
-                                                        <div class="team-info-num">01.</div>
-                                                        <a href="#" class="team-link ajax"><?= __("btn_details") ?></a>
-                                                    </div>
-                                                    <div class="team-info">
-                                                        <h3><a href="#" class="ajax">David Gray</a></h3>
-                                                        <h4>CEO / Architect</h4>
-                                                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.  </p>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <!-- team-box end --> 
-                                            <!-- team-box   --> 
-                                            <div class="col-md-6">
-                                                <div class="team-box">
-                                                    <div class="team-photo">
-                                                        <div class="overlay"></div>
-                                                        <img src="images/team/2.jpg" alt="" class="respimg"> 	
-                                                        <ul class="team-social">
-                                                            <li><a href="#" target="_blank">Fb</a></li>
-                                                            <li><a href="#" target="_blank">In</a></li>
-                                                            <li><a href="#" target="_blank">Tw</a></li>
-                                                            <li><a href="#" target="_blank">Vk</a></li>
-                                                        </ul>
-                                                        <div class="team-info-num">02.</div>
-                                                        <a href="#" class="team-link ajax"><?= __("btn_details") ?></a>
-                                                    </div>
-                                                    <div class="team-info">
-                                                        <h3><a href="#" class="ajax">Alica Limishko</a></h3>
-                                                        <h4>Architect / Designer</h4>
-                                                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.  </p>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <!-- team-box end --> 
-                                            <!-- team-box   --> 
-                                            <div class="col-md-6">
-                                                <div class="team-box">
-                                                    <div class="team-photo">
-                                                        <div class="overlay"></div>
-                                                        <img src="images/team/4.jpg" alt="" class="respimg"> 	
-                                                        <ul class="team-social">
-                                                            <li><a href="#" target="_blank">Fb</a></li>
-                                                            <li><a href="#" target="_blank">In</a></li>
-                                                            <li><a href="#" target="_blank">Tw</a></li>
-                                                            <li><a href="#" target="_blank">Vk</a></li>
-                                                        </ul>
-                                                        <div class="team-info-num">03.</div>
-                                                        <a href="#" class="team-link ajax"><?= __("btn_details") ?></a>
-                                                    </div>
-                                                    <div class="team-info">
-                                                        <h3><a href="#" class="ajax">Olivia Edminton</a></h3>
-                                                        <h4>Architect / Designer</h4>
-                                                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.  </p>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <!-- team-box end --> 
-                                            <!-- team-box   --> 
-                                            <div class="col-md-6">
-                                                <div class="team-box">
-                                                    <div class="team-photo">
-                                                        <div class="overlay"></div>
-                                                        <img src="images/team/3.jpg" alt="" class="respimg"> 	
-                                                        <ul class="team-social">
-                                                            <li><a href="#" target="_blank">Fb</a></li>
-                                                            <li><a href="#" target="_blank">In</a></li>
-                                                            <li><a href="#" target="_blank">Tw</a></li>
-                                                            <li><a href="#" target="_blank">Vk</a></li>
-                                                        </ul>
-                                                        <div class="team-info-num">03.</div>
-                                                        <a href="#" class="team-link ajax"><?= __("btn_details") ?></a>
-                                                    </div>
-                                                    <div class="team-info">
-                                                        <h3><a href="#" class="ajax">Kevin Brunt</a></h3>
-                                                        <h4>Architect / Designer</h4>
-                                                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.  </p>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <!-- team-box end --> 
                                         </div>
                                     </div>
                                     <div class="section-number"> <span>0</span>4<strong>.</strong></div>
@@ -572,7 +474,7 @@
                                     <div class="page-scroll-nav fl-wrap">
                                         <nav class="scroll-init color2-bg">
                                             <ul class="no-list-style">
-                                                <li><a class="scroll-link fbgs actscr-link" href="#sec1" data-bgscr="images/bg/long/5.jpg" data-bgtex="01. Presentation"><span>Présentaion</span></a></li>
+                                                <li><a class="scroll-link fbgs actscr-link" href="#sec1" data-bgscr="images/bg/long/5.jpg" data-bgtex="01. Presentation"><span>Présentation</span></a></li>
                                                 <li><a class="scroll-link fbgs" href="#sec2" data-bgscr="images/bg/long/6.jpg" data-bgtex="02. Porfolio"><span>Projets</span></a></li>
                                                 <li><a class="scroll-link fbgs" href="#sec3" data-bgscr="images/bg/long/7.jpg" data-bgtex="03. Services"><span>Services</span></a></li>
                                                 <li><a class="scroll-link fbgs" href="#sec4" data-bgscr="images/bg/long/8.jpg" data-bgtex="04. Equipe"><span>Equipe</span></a></li>
