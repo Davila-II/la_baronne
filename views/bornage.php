@@ -1,4 +1,5 @@
 
+<?php $isEn = i18n::isEn(); $serviceLabel = $isEn ? 'Land Demarcation Department' : 'Service Bornage & Délimitation'; ?>
                     <!-- content-->
                     <div class="content">
                         <!--fixed-column-wrap-->
@@ -19,10 +20,10 @@
                                 </div>
                                 <!--fixed-column-wrap_title-->
                                 <div class="fixed-column-wrap_title">
-                                    <h2><span>Nos Services</span></h2>
+                                    <h2><span><?= __('nav_services') ?></span></h2>
                                 </div>
                                 <!--fixed-column-wrap_title end-->
-                                <div class="scroll-notifer">Cliquer vers le bas</div>
+                                <div class="scroll-notifer"><?= __('scroll_down') ?></div>
                                 <!-- arrow nav -->
                                 <!-- arrow nav end-->
                                 <div class="fwc-dec fwc-dec_top"></div>
@@ -41,7 +42,7 @@
                                 <section id="sec1" class="scroll-con-sec">
                                     <div class="container">
                                         <div class="section-title fl-wrap">
-                                            <h2>Bornage</h2>
+                                            <h2><?= __('nav_bornage') ?></h2>
                                                                                         <div class="sec-title_dec"></div>
                                         </div>
                                         <div class="column-wrap-media fl-wrap">
@@ -51,29 +52,28 @@
                                             <div class="row">
                                                 
                                                 <div class="col-md-12">
-                                                      <p> Le bornage de terrain fait partie des prestations proposées par le bureau d'étude DjoKhouse SCI. Nous avons l’expérience et le savoir-faire requis pour cette tâche.Sollicitez nos services pour un bornage à l’amiable. Cela vous permet de connaître exactement la surface et les limites de votre propriété, tout en prévenant des problèmes de voisinage. Nous intervenons notamment :</p>
+                                                      <p><?= $isEn
+                                                          ? 'Land demarcation is one of the core services offered by DjoKhouse SCI. Our experienced team handles amicable demarcation so you know the exact surface area and boundaries of your property while preventing neighborhood disputes. We intervene in particular:'
+                                                          : 'Le bornage de terrain fait partie des prestations proposées par le bureau d’étude DjoKhouse SCI. Sollicitez nos services pour un bornage à l’amiable afin de connaître exactement la surface et les limites de votre propriété tout en prévenant les litiges de voisinage. Nous intervenons notamment :' ?></p>
                                                         <ul>
-                                                            <li style="text-align:left">Avant des travaux de construction, surtout si le terrain est issu d’un lotissement</li>
-                                                            <li style="text-align:left">Avant l’édification d’une clôture</li>
-                                                            <li style="text-align:left">Avant la plantation d’arbres ou l’aménagement près des limites de la propriété</li>
-                                                             <li style="text-align:left">Suite à la division d’un terrain bâti</li>
-                                                             <li style="text-align:left">Pour le traitement des dossiers de bornage.</li>
+                                                            <?php if ($isEn): ?>
+                                                                <li style="text-align:left">Before construction work, especially when the plot comes from a subdivision</li>
+                                                                <li style="text-align:left">Before building a perimeter fence</li>
+                                                                <li style="text-align:left">Before planting trees or landscaping near property boundaries</li>
+                                                                <li style="text-align:left">Following the division of a built plot</li>
+                                                                <li style="text-align:left">For complete administrative processing of demarcation files</li>
+                                                            <?php else: ?>
+                                                                <li style="text-align:left">Avant des travaux de construction, surtout si le terrain est issu d’un lotissement</li>
+                                                                <li style="text-align:left">Avant l’édification d’une clôture</li>
+                                                                <li style="text-align:left">Avant la plantation d’arbres ou l’aménagement près des limites de la propriété</li>
+                                                                <li style="text-align:left">Suite à la division d’un terrain bâti</li>
+                                                                <li style="text-align:left">Pour le traitement complet des dossiers de bornage</li>
+                                                            <?php endif; ?>
                                                         </ul>
-                                        <!-- section-->
-                                        <section class="dark-bg   order-wrap order-wrap_small">
-                                            <div class="container">
-                                                <div class="row">
-                                                    <div class="col-md-8">
-                                                        <h3>Demande de renseignement ou devis ?</h3>
-                                                    </div>
-                                                    <div class="col-md-4"><a href="contact" class="btn flat-btn  transparent-btn  ajax">Contactez-nous</a> </div>
+                                                        <?php include(__DIR__ . '/partials/service_steps_contact.php'); ?>
                                                 </div>
                                             </div>
-                                        </section>
-                                        <!-- section end--> 
-                                                </div>
-                                            </div>
-                                            <div class="pr-subtitle no-top-mar" style="margin-top: 20px;">Quelques réalisations</div>
+                                            <div class="pr-subtitle no-top-mar" style="margin-top: 20px;"><?= $isEn ? 'Recent Projects &amp; Offers' : 'Quelques réalisations' ?></div>
                                         </div>
                                     </div>
                                     <div class="clearfix"></div>

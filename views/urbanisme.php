@@ -1,4 +1,5 @@
 
+<?php $isEn = i18n::isEn(); $serviceLabel = $isEn ? 'Urban Planning & Subdivision Department' : 'Service Urbanisme & Lotissement'; ?>
                     <!-- content-->
                     <div class="content">
                         <!--fixed-column-wrap-->
@@ -19,10 +20,10 @@
                                 </div>
                                 <!--fixed-column-wrap_title-->
                                 <div class="fixed-column-wrap_title">
-                                    <h2><span>Nos Services</span></h2>
+                                    <h2><span><?= __('nav_services') ?></span></h2>
                                 </div>
                                 <!--fixed-column-wrap_title end-->
-                                <div class="scroll-notifer">Cliquer vers le bas</div>
+                                <div class="scroll-notifer"><?= __('scroll_down') ?></div>
                                 <!-- arrow nav -->
                                 <!-- arrow nav end-->
                                 <div class="fwc-dec fwc-dec_top"></div>
@@ -41,7 +42,7 @@
                                 <section id="sec1" class="scroll-con-sec">
                                     <div class="container">
                                         <div class="section-title fl-wrap">
-                                            <h2>Urbanisme</h2>
+                                            <h2><?= __('nav_urbanisme') ?></h2>
                                                                                         <div class="sec-title_dec"></div>
                                         </div>
                                         <div class="column-wrap-media fl-wrap">
@@ -51,30 +52,28 @@
                                             <div class="row">
                                                 
                                                 <div class="col-md-12">
-                                                      <p> Sollicitez les services de DjoKhouse SCI pour des projets relatifs à l’urbanisme. Nous sommes en mesure d’intervenir dans différents domaines.</p>
+                                                      <p><?= $isEn
+                                                          ? 'Call on DjoKhouse SCI for all urban planning and land development projects across Cameroon. We intervene in the following areas:'
+                                                          : 'Sollicitez les services de DjoKhouse SCI pour des projets relatifs à l’urbanisme. Nous sommes en mesure d’intervenir dans différents domaines :' ?></p>
                                                         <ul>
-                                                            
-                                                          <li style="text-align:left">BTP</li>
-                                                            <li style="text-align:left">Design et décoration d'intérieur</li>
-                                                            <li style="text-align:left">Suivi des gros et moyens oeuvres</li>
-                                                            <li style="text-align:left">Recherche de prestataires</li>
-                                                        
+                                                            <?php if ($isEn): ?>
+                                                                <li style="text-align:left">Subdivision creation &amp; land parceling</li>
+                                                                <li style="text-align:left">Urban and rural land development</li>
+                                                                <li style="text-align:left">Purchase and sale of verified plots</li>
+                                                                <li style="text-align:left">Drafting urban planning certificate applications</li>
+                                                                <li style="text-align:left">Preparing building and development permit files</li>
+                                                            <?php else: ?>
+                                                                <li style="text-align:left">Création de lotissement</li>
+                                                                <li style="text-align:left">Aménagement sur terrain rural / urbain</li>
+                                                                <li style="text-align:left">Achat et vente de terrain</li>
+                                                                <li style="text-align:left">Rédaction de la demande du certificat d'urbanisme</li>
+                                                                <li style="text-align:left">Rédaction du dossier pour le permis de construire ou d'aménager</li>
+                                                            <?php endif; ?>
                                                         </ul>
-                                        <!-- section-->
-                                        <section class="dark-bg   order-wrap order-wrap_small">
-                                            <div class="container">
-                                                <div class="row">
-                                                    <div class="col-md-8">
-                                                        <h3>Demande de renseignement ou devis ?</h3>
-                                                    </div>
-                                                    <div class="col-md-4"><a href="contact" class="btn flat-btn  transparent-btn  ajax">Contactez-nous</a> </div>
+                                                        <?php include(__DIR__ . '/partials/service_steps_contact.php'); ?>
                                                 </div>
                                             </div>
-                                        </section>
-                                        <!-- section end--> 
-                                                </div>
-                                            </div>
-                                            <div class="pr-subtitle no-top-mar" style="margin-top: 20px;">Quelques réalisations</div>
+                                            <div class="pr-subtitle no-top-mar" style="margin-top: 20px;"><?= $isEn ? 'Recent Projects &amp; Offers' : 'Quelques réalisations' ?></div>
                                         </div>
                                     </div>
                                     <div class="clearfix"></div>

@@ -41,8 +41,8 @@
                                 <section id="sec1" class="scroll-con-sec" style="padding-bottom: 10px;">
                                     <div class="container">
                                         <div class="section-title fl-wrap">
-                                            <h2>Une ingénierie adaptée  à la maison individuelle</h2>
-                                            <p style="max-width:600px !important">DjoKhouse SCI est un bureau d'étude topographique et immobilier de sol et de structure dédié à l'habitat individuel, implanté dans la ville de Douala au Cameroun. Du sol à la structure et de la conception à l'exécution, nous vous accompagnons et vous conseillons dans vos projets de construction ou de rénovation. Nous assurons nos prestations dans le respect de la réglementation  et des normes en vigueur.  </p>
+                                            <h2><?= __('sec_about_title') ?></h2>
+                                            <p style="max-width:600px !important"><?= __('sec_about_text') ?></p>
                                             <div class="sec-title_dec"></div>
                                         </div>
                                         <div class="row">
@@ -53,13 +53,13 @@
                                             </div>
                                             <div class="col-md-7">
                                                 <div class="text-block fl-wrap">
-                                                    <h4 class="text-block_subtitle">DjoKhouse SCI est la<br> concrétisation d’une triple volonté</h4>
-                                                    <p>Proposer un service complet, efficace et original correspondant au métier de DjoKhouse SCI et à son rôle de conseil dans les multiples domaines de sa compétence.</p>
-                                                    <p>Former une équipe pluridisciplinaire expérimentée appliquant des méthodes évolutives (expérience traditionnelle complétée par les nouvelles technologies et l’acquisition de nouvelles compétences).</p>
-                                                    <p>Adopter une organisation administrative et fonctionnelle propre à répondre à tous les besoins des clients publics ou privés, locaux, nationaux ou internationaux.</p>
-                                                    <p>Grâce à cette organisation, DjoKhouse SCI est aujourd’hui à même d’intervenir ponctuellement ou globalement sur n’importe quel chantier, quelles que soient les techniques à utiliser.  </p>
+                                                    <h4 class="text-block_subtitle"><?= __('sec_about_subtitle') ?></h4>
+                                                    <p><?= __('sec_about_p1') ?></p>
+                                                    <p><?= __('sec_about_p2') ?></p>
+                                                    <p><?= __('sec_about_p3') ?></p>
+                                                    <p><?= __('sec_about_p4') ?></p>
                                                     
-                                                    <a href="#sec2" class="btn float-btn custom-scroll-link">Nos valeurs</a>
+                                                    <a href="#sec2" class="btn float-btn custom-scroll-link"><?= i18n::isEn() ? 'Our Values' : 'Nos valeurs' ?></a>
                                                 </div>
                                             </div>
                                         </div>
@@ -74,27 +74,26 @@
                                  <section id="sec2" class="scroll-con-sec" style="padding-top: 10px;">
                                     <div class="container">
                                         <div class="text-block fl-wrap" style="padding-left: 0px;">
-                                                    <h4 class="text-block_subtitle">Nos valeurs</h4>
-                                                    <p>Pour garantir le développement économique de notre structure et l’épanouissement de nos collaborateurs, nous défendons les valeurs suivantes :</p>
-
-                                                    <p><b>RESPECT, DISCIPLINE & CONFIANCE</b></br>
-                                                    Se respecter, être discipliner, se faire confiance : socle fondateur de toute relation humaine, pour travailler efficacement dans la sérénité.</p>
-
-                                                    <p><b>AUTONOMIE & RESPONSABILITÉ</b></br>
-                                                    Travailler en toute autonomie pour réaliser les missions et tâches confiées.</p>
-                                                    <p><b>ADAPTABILITÉ & INNOVATION</b></br>
-                                                    S’adapter en permanence pour construire une performance durable.</br>
-                                                    Innover constamment pour relever les défis technologiques (utilisation de scanner, drones…) et répondre aux attentes de nos clients.</p>
-                                                    <p><b>EXPERTISE</b></br>
-                                                    Garantir la sécurité de nos clients grâce à la qualité de nos prestations et à notre professionnalisme.</br>
-                                                    Proposer notre expertise, notamment dans le domaine des réseaux.</p>
-                                                    <p><b>COLLABORATION</b></br>
-                                                    Collaborer pour s’ouvrir aux autres, mieux comprendre leurs attentes et découvrir de nouveaux champs d’activités. Travailler ensemble pour progresser.</p>
-                                                    <p><b>SÉCURITÉ, SANTÉ, ENVIRONNEMENT</b></br>
-                                                    Garantir la sécurité et la santé de nos collaborateurs et respecter l’environnement sont nos priorités.</p>
-                                                   
-                                                   
-                                                </div>
+                                            <?php if (i18n::isEn()): ?>
+                                                <h4 class="text-block_subtitle">Our Values</h4>
+                                                <p>To ensure the sustainable growth of our firm and the fulfillment of our team, we uphold the following values:</p>
+                                                <p><b>RESPECT, DISCIPLINE &amp; TRUST</b><br>Respecting each other, staying disciplined, and building trust: the foundation of every human relationship to work effectively in peace of mind.</p>
+                                                <p><b>AUTONOMY &amp; RESPONSIBILITY</b><br>Working independently and responsibly to deliver every assignment entrusted to us.</p>
+                                                <p><b>ADAPTABILITY &amp; INNOVATION</b><br>Continuously adapting to build lasting performance and innovating (scanners, drones, modern surveying tools) to meet client expectations.</p>
+                                                <p><b>EXPERTISE</b><br>Ensuring our clients’ security through service quality and professionalism.</p>
+                                                <p><b>COLLABORATION</b><br>Working together to understand client needs and progress collectively.</p>
+                                                <p><b>SAFETY, HEALTH &amp; ENVIRONMENT</b><br>Protecting the safety and health of our teams while respecting the environment.</p>
+                                            <?php else: ?>
+                                                <h4 class="text-block_subtitle">Nos valeurs</h4>
+                                                <p>Pour garantir le développement économique de notre structure et l’épanouissement de nos collaborateurs, nous défendons les valeurs suivantes :</p>
+                                                <p><b>RESPECT, DISCIPLINE &amp; CONFIANCE</b><br>Se respecter, être discipliné, se faire confiance : socle fondateur de toute relation humaine, pour travailler efficacement dans la sérénité.</p>
+                                                <p><b>AUTONOMIE &amp; RESPONSABILITÉ</b><br>Travailler en toute autonomie pour réaliser les missions et tâches confiées.</p>
+                                                <p><b>ADAPTABILITÉ &amp; INNOVATION</b><br>S’adapter en permanence pour construire une performance durable. Innover constamment pour relever les défis technologiques (utilisation de scanner, drones…) et répondre aux attentes de nos clients.</p>
+                                                <p><b>EXPERTISE</b><br>Garantir la sécurité de nos clients grâce à la qualité de nos prestations et à notre professionnalisme. Proposer notre expertise, notamment dans le domaine des réseaux.</p>
+                                                <p><b>COLLABORATION</b><br>Collaborer pour s’ouvrir aux autres, mieux comprendre leurs attentes et découvrir de nouveaux champs d’activités. Travailler ensemble pour progresser.</p>
+                                                <p><b>SÉCURITÉ, SANTÉ, ENVIRONNEMENT</b><br>Garantir la sécurité et la santé de nos collaborateurs et respecter l’environnement sont nos priorités.</p>
+                                            <?php endif; ?>
+                                        </div>
                                                 </div>
                                            </section>
                             </div>
