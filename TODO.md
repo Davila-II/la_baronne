@@ -19,9 +19,9 @@ Source : [correction/mae saisie.pdf](correction/mae%20saisie.pdf) & [correction/
 - [x] Corriger les coquilles visibles (`Présentaion` → `Présentation`, `Conatctez-Nous` → `Contactez-nous`).
 
 ## 3. Visibilité réseaux sociaux, accès rapide contacts & RCCM
-- [ ] Remplacer les mentions textuelles `Fb`, `In`, `Wa` dans `views/footer.php` par de vrais logos/icônes cliquables (Facebook, Instagram, LinkedIn, WhatsApp).
-- [ ] Ajouter un accès rapide aux coordonnées et au contact WhatsApp (`views/header.php` / `views/footer.php` / `views/contact.php`) orientant vers le bon interlocuteur.
-- [ ] Ajouter le champ **numéro RCCM** et mentions légales d'immatriculation dans `site_settings` / `views/admin.php` et l'afficher dans `views/footer.php` (valeur exacte à renseigner par le client).
+- [x] Remplacer les mentions textuelles `Fb`, `In`, `Wa` dans `views/footer.php` par de vrais logos/icônes cliquables (Facebook, Instagram, LinkedIn, WhatsApp).
+- [x] Ajouter un accès rapide aux coordonnées et au contact WhatsApp (`views/header.php` / `views/footer.php` / `views/contact.php`) orientant vers le bon interlocuteur.
+- [x] Ajouter le champ **numéro RCCM** et mentions légales d'immatriculation dans `site_settings` / `views/admin.php` et l'afficher dans `views/footer.php` (valeur exacte à renseigner par le client).
 
 ## 4. FAQ & Fiche détaillée des biens / terrains
 - [ ] Créer une page/section **Foire aux questions (FAQ)** (`views/faq.php` + route `faq` dans `index.php` + lien menu) couvrant : visite d'un terrain, documents à vérifier, étapes d'une acquisition, bornage et modalités de contact.

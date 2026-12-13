@@ -162,8 +162,10 @@ if ($isLoggedIn && $_SERVER['REQUEST_METHOD'] === 'POST') {
         $address       = trim($_POST['address'] ?? '');
         $about_summary = trim($_POST['about_summary'] ?? '');
         $facebook      = trim($_POST['facebook'] ?? '');
+        $instagram     = trim($_POST['instagram'] ?? '');
         $linkedin      = trim($_POST['linkedin'] ?? '');
         $whatsapp      = trim($_POST['whatsapp'] ?? '');
+        $rccm          = trim($_POST['rccm'] ?? '');
 
         Database::update('site_settings', [
             'site_name'     => $site_name,
@@ -174,8 +176,10 @@ if ($isLoggedIn && $_SERVER['REQUEST_METHOD'] === 'POST') {
             'address'       => $address,
             'about_summary' => $about_summary,
             'facebook'      => $facebook,
+            'instagram'     => $instagram,
             'linkedin'      => $linkedin,
-            'whatsapp'      => $whatsapp
+            'whatsapp'      => $whatsapp,
+            'rccm'          => $rccm
         ], 'id = 1');
 
         // Optional change password
@@ -705,8 +709,16 @@ if ($isLoggedIn) {
                             <input type="text" name="facebook" class="form-control" value="<?= htmlspecialchars($settings['facebook'] ?? '') ?>">
                         </div>
                         <div class="form-group">
+                            <label>Lien Instagram</label>
+                            <input type="text" name="instagram" class="form-control" value="<?= htmlspecialchars($settings['instagram'] ?? '') ?>">
+                        </div>
+                        <div class="form-group">
                             <label>Lien LinkedIn</label>
                             <input type="text" name="linkedin" class="form-control" value="<?= htmlspecialchars($settings['linkedin'] ?? '') ?>">
+                        </div>
+                        <div class="form-group">
+                            <label>Numéro RCCM (immatriculation légale)</label>
+                            <input type="text" name="rccm" class="form-control" placeholder="Ex: RC/DLA/XXXX/B/XXXX" value="<?= htmlspecialchars($settings['rccm'] ?? '') ?>">
                         </div>
                     </div>
                     <div class="form-group">

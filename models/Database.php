@@ -103,8 +103,10 @@ class Database {
                 address TEXT,
                 about_summary TEXT,
                 facebook TEXT,
+                instagram TEXT,
                 linkedin TEXT,
-                whatsapp TEXT
+                whatsapp TEXT,
+                rccm TEXT
             );
 
             CREATE TABLE IF NOT EXISTS admin_users (
@@ -182,6 +184,19 @@ class Database {
                 created_at DATETIME DEFAULT CURRENT_TIMESTAMP
             );
         ");
+
+        self::ensureColumn($db, 'site_settings', 'instagram', 'TEXT');
+        self::ensureColumn($db, 'site_settings', 'rccm', 'TEXT');
+    }
+
+    private static function ensureColumn(PDO $db, string $table, string $column, string $type): void {
+        $cols = $db->query("PRAGMA table_info($table)")->fetchAll(PDO::FETCH_ASSOC);
+        foreach ($cols as $col) {
+            if (($col['name'] ?? '') === $column) {
+                return;
+            }
+        }
+        $db->exec("ALTER TABLE $table ADD COLUMN $column $type");
     }
 
     public static function seedData(PDO $db): void {

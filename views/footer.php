@@ -60,18 +60,25 @@ $aboutDisplay = $isEn ? __('sec_about_text') : ($site_settings['about_summary'] 
                             <!-- subbfooter -->
                             <div class="subbfooter fl-wrap">
                                 <div class="policy-box">
-                                    <span> &#169; <?= date('Y') ?> <?= htmlspecialchars($site_settings['site_name']) ?> &bull; <?= htmlspecialchars($sloganDisplay) ?>. <?= __('footer_rights') ?> &bull; <a href="index.php?page=admin" style="opacity:0.6; text-decoration:underline;"><?= __('footer_admin_link') ?></a></span>
+                                    <span> &#169; <?= date('Y') ?> <?= htmlspecialchars($site_settings['site_name']) ?> &bull; <?= htmlspecialchars($sloganDisplay) ?><?php if (!empty($site_settings['rccm'])): ?> &bull; RCCM : <?= htmlspecialchars($site_settings['rccm']) ?><?php endif; ?>. <?= __('footer_rights') ?> &bull; <a href="index.php?page=admin" style="opacity:0.6; text-decoration:underline;"><?= __('footer_admin_link') ?></a></span>
                                 </div>
                                 <div class="footer-solcial">
-                                    <ul>
+                                    <ul style="display:flex; gap:10px; align-items:center;">
                                         <?php if (!empty($site_settings['facebook'])): ?>
-                                            <li><a href="<?= htmlspecialchars($site_settings['facebook']) ?>" target="_blank">Fb</a></li>
+                                            <li><a href="<?= htmlspecialchars($site_settings['facebook']) ?>" target="_blank" rel="noopener" title="Facebook" aria-label="Facebook" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:#1877f2;color:#fff;font-size:15px;"><i class="fab fa-facebook-f"></i></a></li>
+                                        <?php endif; ?>
+                                        <?php if (!empty($site_settings['instagram'])): ?>
+                                            <li><a href="<?= htmlspecialchars($site_settings['instagram']) ?>" target="_blank" rel="noopener" title="Instagram" aria-label="Instagram" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:#e4405f;color:#fff;font-size:15px;"><i class="fab fa-instagram"></i></a></li>
                                         <?php endif; ?>
                                         <?php if (!empty($site_settings['linkedin'])): ?>
-                                            <li><a href="<?= htmlspecialchars($site_settings['linkedin']) ?>" target="_blank">In</a></li>
+                                            <li><a href="<?= htmlspecialchars($site_settings['linkedin']) ?>" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:#0a66c2;color:#fff;font-size:15px;"><i class="fab fa-linkedin-in"></i></a></li>
                                         <?php endif; ?>
-                                        <?php if (!empty($site_settings['phone2'])): ?>
-                                            <li><a href="https://wa.me/<?= preg_replace('/[^0-9]/', '', $site_settings['phone2']) ?>" target="_blank">Wa</a></li>
+                                        <?php
+                                        $waNumber = !empty($site_settings['whatsapp']) ? $site_settings['whatsapp'] : ($site_settings['phone2'] ?? $site_settings['phone'] ?? '');
+                                        $waDigits = preg_replace('/[^0-9]/', '', $waNumber);
+                                        if (!empty($waDigits)):
+                                        ?>
+                                            <li><a href="https://wa.me/<?= $waDigits ?>" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:#25d366;color:#fff;font-size:16px;"><i class="fab fa-whatsapp"></i></a></li>
                                         <?php endif; ?>
                                     </ul>
                                 </div>
@@ -98,6 +105,26 @@ $aboutDisplay = $isEn ? __('sec_about_text') : ($site_settings['about_summary'] 
             <!-- cursor end-->
         </div>
         <!-- Main end -->
+        <?php
+        $quickWa = !empty($site_settings['whatsapp']) ? $site_settings['whatsapp'] : ($site_settings['phone2'] ?? $site_settings['phone'] ?? '');
+        $quickWaDigits = preg_replace('/[^0-9]/', '', $quickWa);
+        ?>
+        <div style="position:fixed; right:20px; bottom:20px; z-index:9999; display:flex; flex-direction:column; gap:10px; align-items:flex-end;">
+            <?php if (!empty($quickWaDigits)): ?>
+                <a href="https://wa.me/<?= $quickWaDigits ?>" target="_blank" rel="noopener"
+                   title="<?= $isEn ? 'Chat on WhatsApp' : 'Discuter sur WhatsApp' ?>"
+                   style="display:inline-flex; align-items:center; gap:8px; background:#25d366; color:#fff; padding:10px 16px; border-radius:999px; font-weight:700; font-size:13px; text-decoration:none; box-shadow:0 8px 20px rgba(0,0,0,0.22);">
+                    <i class="fab fa-whatsapp" style="font-size:18px;"></i>
+                    <span>WhatsApp</span>
+                </a>
+            <?php endif; ?>
+            <a href="contact" class="ajax"
+               title="<?= __('btn_contact_us') ?>"
+               style="display:inline-flex; align-items:center; gap:8px; background:#008751; color:#fff; padding:9px 15px; border-radius:999px; font-weight:700; font-size:12.5px; text-decoration:none; box-shadow:0 8px 20px rgba(0,0,0,0.22);">
+                <i class="fal fa-envelope"></i>
+                <span><?= __('btn_contact_us') ?></span>
+            </a>
+        </div>
         <!--=============== scripts ===============-->
         <script src="js/jquery.min.js"></script>
         <script src="js/plugins.js"></script>
