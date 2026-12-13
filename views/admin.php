@@ -61,8 +61,16 @@ if ($isLoggedIn && $_SERVER['REQUEST_METHOD'] === 'POST') {
         $description       = trim($_POST['description'] ?? '');
         $is_featured = isset($_POST['is_featured']) ? 1 : 0;
         $image       = trim($_POST['existing_image'] ?? 'images/folio/1.jpg');
+        $existingGalleryJson = $_POST['existing_gallery'] ?? '[]';
+        $galleryArr = json_decode($existingGalleryJson, true);
+        if (!is_array($galleryArr)) {
+            $galleryArr = [];
+        }
+        if (isset($_POST['clear_gallery'])) {
+            $galleryArr = [];
+        }
 
-        // Handle File Upload via SupabaseStorage (ou local)
+        // Handle Main File Upload via SupabaseStorage (ou local)
         if (!empty($_FILES['image_file']['name']) && $_FILES['image_file']['error'] === UPLOAD_ERR_OK) {
             $ext = strtolower(pathinfo($_FILES['image_file']['name'], PATHINFO_EXTENSION));
             if (in_array($ext, ['jpg', 'jpeg', 'png', 'webp'])) {
@@ -73,6 +81,32 @@ if ($isLoggedIn && $_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
             }
         }
+
+        // Handle Multiple Gallery Photos Upload
+        if (!empty($_FILES['gallery_files']['name']) && is_array($_FILES['gallery_files']['name'])) {
+            foreach ($_FILES['gallery_files']['name'] as $idx => $gName) {
+                if (empty($gName) || ($_FILES['gallery_files']['error'][$idx] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) {
+                    continue;
+                }
+                $ext = strtolower(pathinfo($gName, PATHINFO_EXTENSION));
+                if (!in_array($ext, ['jpg', 'jpeg', 'png', 'webp'])) {
+                    continue;
+                }
+                $singleFile = [
+                    'name'     => $_FILES['gallery_files']['name'][$idx],
+                    'type'     => $_FILES['gallery_files']['type'][$idx] ?? 'image/jpeg',
+                    'tmp_name' => $_FILES['gallery_files']['tmp_name'][$idx],
+                    'error'    => $_FILES['gallery_files']['error'][$idx],
+                    'size'     => $_FILES['gallery_files']['size'][$idx] ?? 0,
+                ];
+                try {
+                    $galleryArr[] = SupabaseStorage::upload($singleFile, 'properties');
+                } catch (RuntimeException $e) {
+                    $actionSuccess = 'Avertissement upload galerie : ' . $e->getMessage();
+                }
+            }
+        }
+        $galleryJson = json_encode(array_values($galleryArr));
 
         $slug = strtolower(trim(preg_replace('/[^A-Za-z0-9-]+/', '-', $title)));
 
@@ -91,6 +125,7 @@ if ($isLoggedIn && $_SERVER['REQUEST_METHOD'] === 'POST') {
                 'manager_contact'   => $manager_contact,
                 'description'       => $description,
                 'image'             => $image,
+                'gallery'           => $galleryJson,
                 'is_featured'       => $is_featured
             ], 'id = ?', [$id]);
             $actionSuccess = "Bien / Terrain modifié avec succès !";
@@ -109,6 +144,7 @@ if ($isLoggedIn && $_SERVER['REQUEST_METHOD'] === 'POST') {
                 'manager_contact'   => $manager_contact,
                 'description'       => $description,
                 'image'             => $image,
+                'gallery'           => $galleryJson,
                 'is_featured'       => $is_featured
             ]);
             $actionSuccess = "Nouveau bien / terrain ajouté avec succès !";
@@ -763,6 +799,7 @@ if ($isLoggedIn) {
                 <input type="hidden" name="action" value="save_property">
                 <input type="hidden" name="id" id="propId" value="">
                 <input type="hidden" name="existing_image" id="propExistingImage" value="images/folio/1.jpg">
+                <input type="hidden" name="existing_gallery" id="propExistingGallery" value="[]">
 
                 <div class="form-group">
                     <label>Titre de l'annonce *</label>
@@ -830,13 +867,20 @@ if ($isLoggedIn) {
 
                 <div class="grid-2">
                     <div class="form-group">
-                        <label>Téléverser une nouvelle photo</label>
+                        <label>Photo principale</label>
                         <input type="file" name="image_file" class="form-control" accept="image/*">
                     </div>
-                    <div class="form-group" style="display:flex; align-items:center; gap:10px; margin-top:24px;">
-                        <input type="checkbox" name="is_featured" id="propFeatured" value="1" style="width:18px; height:18px;">
-                        <label for="propFeatured" style="margin:0; cursor:pointer;">Mettre en avant sur la page d'accueil</label>
+                    <div class="form-group">
+                        <label>Photos supplémentaires (galerie, sélection multiple)</label>
+                        <input type="file" name="gallery_files[]" class="form-control" accept="image/*" multiple>
+                        <small style="display:block; margin-top:4px; color:#6b7280;">
+                            <label style="font-weight:normal; cursor:pointer;"><input type="checkbox" name="clear_gallery" id="propClearGallery" value="1"> Réinitialiser la galerie existante</label>
+                        </small>
                     </div>
+                </div>
+                <div class="form-group" style="display:flex; align-items:center; gap:10px; margin-top:4px;">
+                    <input type="checkbox" name="is_featured" id="propFeatured" value="1" style="width:18px; height:18px;">
+                    <label for="propFeatured" style="margin:0; cursor:pointer;">Mettre en avant sur la page d'accueil</label>
                 </div>
 
                 <div style="margin-top:20px; display:flex; justify-content:flex-end; gap:12px;">
@@ -899,6 +943,9 @@ if ($isLoggedIn) {
             document.getElementById('propLandInfo').value = '';
             document.getElementById('propManagerContact').value = '';
             document.getElementById('propDescription').value = '';
+            document.getElementById('propExistingImage').value = 'images/folio/1.jpg';
+            document.getElementById('propExistingGallery').value = '[]';
+            document.getElementById('propClearGallery').checked = false;
             document.getElementById('propFeatured').checked = false;
             document.getElementById('propertyModal').classList.add('active');
         }
@@ -918,6 +965,8 @@ if ($isLoggedIn) {
             document.getElementById('propManagerContact').value = p.manager_contact || '';
             document.getElementById('propDescription').value = p.description;
             document.getElementById('propExistingImage').value = p.image;
+            document.getElementById('propExistingGallery').value = p.gallery || '[]';
+            document.getElementById('propClearGallery').checked = false;
             document.getElementById('propFeatured').checked = (p.is_featured == 1);
             document.getElementById('propertyModal').classList.add('active');
         }

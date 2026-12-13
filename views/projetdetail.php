@@ -70,6 +70,18 @@ if ($isEn) {
                                             <div class="grid-item-holder hov_zoom" style="max-height:480px; overflow:hidden; border-radius:8px;">
                                                 <img src="<?= htmlspecialchars($project['image']) ?>" alt="<?= htmlspecialchars($project['title']) ?>" class="respimg">
                                             </div>
+                                            <?php
+                                            $galleryItems = !empty($project['gallery']) ? json_decode($project['gallery'], true) : [];
+                                            if (is_array($galleryItems) && count($galleryItems) > 0):
+                                            ?>
+                                            <div class="lightgallery" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(140px, 1fr)); gap:10px; margin-top:12px;">
+                                                <?php foreach ($galleryItems as $gImg): ?>
+                                                    <a href="<?= htmlspecialchars($gImg) ?>" class="image-popup" style="display:block; height:105px; overflow:hidden; border-radius:6px; border:1px solid #e5e7eb;">
+                                                        <img src="<?= htmlspecialchars($gImg) ?>" alt="<?= htmlspecialchars($project['title']) ?>" style="width:100%; height:100%; object-fit:cover;">
+                                                    </a>
+                                                <?php endforeach; ?>
+                                            </div>
+                                            <?php endif; ?>
                                         </div>
                                         <div class="pr-details-wrap pr-det_vis pr-details-ccp fl-wrap" style="margin-top:30px;">
                                             <div class="parallax-header">
