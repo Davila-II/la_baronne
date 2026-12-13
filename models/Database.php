@@ -138,6 +138,10 @@ class Database {
                 location TEXT,
                 surface TEXT,
                 price TEXT,
+                reference TEXT,
+                negotiation_terms TEXT,
+                land_info TEXT,
+                manager_contact TEXT,
                 description TEXT,
                 image TEXT,
                 gallery TEXT,
@@ -187,6 +191,10 @@ class Database {
 
         self::ensureColumn($db, 'site_settings', 'instagram', 'TEXT');
         self::ensureColumn($db, 'site_settings', 'rccm', 'TEXT');
+        self::ensureColumn($db, 'properties', 'reference', 'TEXT');
+        self::ensureColumn($db, 'properties', 'negotiation_terms', 'TEXT');
+        self::ensureColumn($db, 'properties', 'land_info', 'TEXT');
+        self::ensureColumn($db, 'properties', 'manager_contact', 'TEXT');
     }
 
     private static function ensureColumn(PDO $db, string $table, string $column, string $type): void {

@@ -51,10 +51,14 @@ if ($isLoggedIn && $_SERVER['REQUEST_METHOD'] === 'POST') {
         $title       = trim($_POST['title'] ?? '');
         $category    = trim($_POST['category'] ?? 'Terrain');
         $type        = trim($_POST['type'] ?? 'Vente');
-        $price       = trim($_POST['price'] ?? '');
-        $surface     = trim($_POST['surface'] ?? '');
-        $location    = trim($_POST['location'] ?? '');
-        $description = trim($_POST['description'] ?? '');
+        $price             = trim($_POST['price'] ?? '');
+        $surface           = trim($_POST['surface'] ?? '');
+        $location          = trim($_POST['location'] ?? '');
+        $reference         = trim($_POST['reference'] ?? '');
+        $negotiation_terms = trim($_POST['negotiation_terms'] ?? '');
+        $land_info         = trim($_POST['land_info'] ?? '');
+        $manager_contact   = trim($_POST['manager_contact'] ?? '');
+        $description       = trim($_POST['description'] ?? '');
         $is_featured = isset($_POST['is_featured']) ? 1 : 0;
         $image       = trim($_POST['existing_image'] ?? 'images/folio/1.jpg');
 
@@ -74,30 +78,38 @@ if ($isLoggedIn && $_SERVER['REQUEST_METHOD'] === 'POST') {
 
         if ($id) {
             Database::update('properties', [
-                'title'       => $title,
-                'slug'        => $slug,
-                'category'    => $category,
-                'type'        => $type,
-                'price'       => $price,
-                'surface'     => $surface,
-                'location'    => $location,
-                'description' => $description,
-                'image'       => $image,
-                'is_featured' => $is_featured
+                'title'             => $title,
+                'slug'              => $slug,
+                'category'          => $category,
+                'type'              => $type,
+                'price'             => $price,
+                'surface'           => $surface,
+                'location'          => $location,
+                'reference'         => $reference,
+                'negotiation_terms' => $negotiation_terms,
+                'land_info'         => $land_info,
+                'manager_contact'   => $manager_contact,
+                'description'       => $description,
+                'image'             => $image,
+                'is_featured'       => $is_featured
             ], 'id = ?', [$id]);
             $actionSuccess = "Bien / Terrain modifié avec succès !";
         } else {
             Database::insert('properties', [
-                'title'       => $title,
-                'slug'        => $slug,
-                'category'    => $category,
-                'type'        => $type,
-                'price'       => $price,
-                'surface'     => $surface,
-                'location'    => $location,
-                'description' => $description,
-                'image'       => $image,
-                'is_featured' => $is_featured
+                'title'             => $title,
+                'slug'              => $slug,
+                'category'          => $category,
+                'type'              => $type,
+                'price'             => $price,
+                'surface'           => $surface,
+                'location'          => $location,
+                'reference'         => $reference,
+                'negotiation_terms' => $negotiation_terms,
+                'land_info'         => $land_info,
+                'manager_contact'   => $manager_contact,
+                'description'       => $description,
+                'image'             => $image,
+                'is_featured'       => $is_featured
             ]);
             $actionSuccess = "Nouveau bien / terrain ajouté avec succès !";
         }
@@ -787,9 +799,28 @@ if ($isLoggedIn) {
                     </div>
                 </div>
 
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>Localisation</label>
+                        <input type="text" name="location" id="propLocation" class="form-control" placeholder="ex: Douala, Cameroun">
+                    </div>
+                    <div class="form-group">
+                        <label>Référence du bien</label>
+                        <input type="text" name="reference" id="propReference" class="form-control" placeholder="ex: DJK-DLA-001">
+                    </div>
+                    <div class="form-group">
+                        <label>Modalités de négociation / paiement</label>
+                        <input type="text" name="negotiation_terms" id="propNegotiation" class="form-control" placeholder="ex: Prix négociable, paiement échelonné">
+                    </div>
+                    <div class="form-group">
+                        <label>Contact du responsable</label>
+                        <input type="text" name="manager_contact" id="propManagerContact" class="form-control" placeholder="ex: (+237) 696 052 390">
+                    </div>
+                </div>
+
                 <div class="form-group">
-                    <label>Localisation</label>
-                    <input type="text" name="location" id="propLocation" class="form-control" placeholder="ex: Douala, Cameroun">
+                    <label>Informations foncières vérifiées</label>
+                    <input type="text" name="land_info" id="propLandInfo" class="form-control" placeholder="ex: Titre foncier vérifié, bornage effectué, sans litige">
                 </div>
 
                 <div class="form-group">
@@ -863,6 +894,10 @@ if ($isLoggedIn) {
             document.getElementById('propPrice').value = '';
             document.getElementById('propSurface').value = '';
             document.getElementById('propLocation').value = '';
+            document.getElementById('propReference').value = '';
+            document.getElementById('propNegotiation').value = '';
+            document.getElementById('propLandInfo').value = '';
+            document.getElementById('propManagerContact').value = '';
             document.getElementById('propDescription').value = '';
             document.getElementById('propFeatured').checked = false;
             document.getElementById('propertyModal').classList.add('active');
@@ -877,6 +912,10 @@ if ($isLoggedIn) {
             document.getElementById('propPrice').value = p.price;
             document.getElementById('propSurface').value = p.surface;
             document.getElementById('propLocation').value = p.location;
+            document.getElementById('propReference').value = p.reference || '';
+            document.getElementById('propNegotiation').value = p.negotiation_terms || '';
+            document.getElementById('propLandInfo').value = p.land_info || '';
+            document.getElementById('propManagerContact').value = p.manager_contact || '';
             document.getElementById('propDescription').value = p.description;
             document.getElementById('propExistingImage').value = p.image;
             document.getElementById('propFeatured').checked = (p.is_featured == 1);

@@ -105,6 +105,15 @@
             break;
         }
 
+        case 'faq': {
+            $page_title = "Foire aux Questions — " . ($site_settings['site_name'] ?? 'DjoKhouse SCI');
+            include("views/header.php");
+            include("views/menu.php");
+            include("views/faq.php");
+            include("views/footer.php");
+            break;
+        }
+
         case 'urbanisme': {
             $page_title = "Urbanisme & Aménagement";
             include("views/header.php");

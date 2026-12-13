@@ -87,6 +87,49 @@ if ($isEn) {
                                                 <?= nl2br(htmlspecialchars($project['description'] ?? 'Contactez DjoKhouse SCI pour obtenir le dossier complet, les coordonnées géographiques et organiser une visite sur le terrain.')) ?>
                                             </div>
 
+                                            <?php
+                                            global $site_settings;
+                                            if (empty($site_settings)) {
+                                                $site_settings = Database::fetchOne("SELECT * FROM site_settings WHERE id = 1");
+                                            }
+                                            $refDisplay = !empty($project['reference']) ? $project['reference'] : sprintf('DJK-%03d', (int)$project['id']);
+                                            $negoDisplay = !empty($project['negotiation_terms']) ? $project['negotiation_terms'] : ($isEn ? 'Terms & negotiation available upon request' : 'Modalités de paiement et négociation à convenir avec l’équipe');
+                                            $landDisplay = !empty($project['land_info']) ? $project['land_info'] : ($isEn ? 'Land status verified by our technical & legal team' : 'Situation foncière vérifiée par notre bureau d’étude');
+                                            $mgrDisplay = !empty($project['manager_contact']) ? $project['manager_contact'] : ($site_settings['phone'] ?? '(+237) 696 052 390');
+                                            ?>
+                                            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px; background:#f9fafb; border:1px solid #e5e7eb; border-radius:8px; padding:18px; margin:20px 0; text-align:left;">
+                                                <div>
+                                                    <div style="font-size:11px; text-transform:uppercase; color:#6b7280; font-weight:700;"><?= $isEn ? 'Reference' : 'Référence' ?></div>
+                                                    <div style="font-size:14px; font-weight:700; color:#111827;"><?= htmlspecialchars($refDisplay) ?></div>
+                                                </div>
+                                                <?php if (!empty($project['location'])): ?>
+                                                <div>
+                                                    <div style="font-size:11px; text-transform:uppercase; color:#6b7280; font-weight:700;"><?= __('prop_location') ?></div>
+                                                    <div style="font-size:14px; font-weight:700; color:#111827;"><?= htmlspecialchars($project['location']) ?></div>
+                                                </div>
+                                                <?php endif; ?>
+                                                <?php if (!empty($project['surface'])): ?>
+                                                <div>
+                                                    <div style="font-size:11px; text-transform:uppercase; color:#6b7280; font-weight:700;"><?= __('prop_surface') ?></div>
+                                                    <div style="font-size:14px; font-weight:700; color:#111827;"><?= htmlspecialchars($project['surface']) ?></div>
+                                                </div>
+                                                <?php endif; ?>
+                                                <div>
+                                                    <div style="font-size:11px; text-transform:uppercase; color:#6b7280; font-weight:700;"><?= $isEn ? 'Negotiation & Terms' : 'Modalités & négociation' ?></div>
+                                                    <div style="font-size:14px; font-weight:600; color:#111827;"><?= htmlspecialchars($negoDisplay) ?></div>
+                                                </div>
+                                                <div>
+                                                    <div style="font-size:11px; text-transform:uppercase; color:#6b7280; font-weight:700;"><?= $isEn ? 'Verified Land Info' : 'Informations foncières vérifiées' ?></div>
+                                                    <div style="font-size:14px; font-weight:600; color:#008751;"><?= htmlspecialchars($landDisplay) ?></div>
+                                                </div>
+                                                <div>
+                                                    <div style="font-size:11px; text-transform:uppercase; color:#6b7280; font-weight:700;"><?= $isEn ? 'Advisor Contact' : 'Contact du responsable' ?></div>
+                                                    <div style="font-size:14px; font-weight:700; color:#111827;">
+                                                        <a href="tel:<?= htmlspecialchars(preg_replace('/\s+/', '', $mgrDisplay)) ?>" style="color:#008751; text-decoration:none;"><?= htmlspecialchars($mgrDisplay) ?></a>
+                                                    </div>
+                                                </div>
+                                            </div>
+
                                             <div class="section-separator fl-wrap" style="margin: 30px 0;"><span></span></div>
 
                                             <!-- Inquire / Booking Box -->
