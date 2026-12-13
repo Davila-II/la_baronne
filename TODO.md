@@ -28,9 +28,9 @@ Source : [correction/mae saisie.pdf](correction/mae%20saisie.pdf) & [correction/
 - [x] Enrichir la fiche détaillée des biens (`views/projetdetail.php` + `views/admin.php`) : référence du bien, localisation, superficie, prix & modalités de négociation, informations foncières vérifiées, et contact direct du responsable.
 
 ## 5. Compteurs, Services & Version anglaise
-- [ ] Masquer ou remplacer les compteurs non vérifiés (`25`, `145`, `357`, `1825` démarrant à `0`) dans `views/about.php`.
+- [x] Masquer ou remplacer les compteurs non vérifiés (`25`, `145`, `357`, `1825` démarrant à `0`) dans `views/about.php`.
 - [ ] Détailler les prestations, étapes principales et contact du service compétent sur les pages services (`urbanisme.php`, `topographie.php`, `bornage.php`, `prestation.php`).
-- [ ] Harmoniser et compléter `langs/fr.php` et `langs/en.php` (notamment pour Conseils Immobiliers, FAQ, et labels des biens).
+- [x] Harmoniser et compléter `langs/fr.php` et `langs/en.php` (notamment pour Conseils Immobiliers, FAQ, et labels des biens).
 
 ## 6. À valider / fournir par le client
 - [ ] Confirmer la dénomination juridique officielle (**SCI** vs **SARL**) avant uniformisation globale.

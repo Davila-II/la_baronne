@@ -64,57 +64,7 @@
                                             </div>
                                         </div>
                                        
-                                        <div class="inline-facts-container   fl-wrap">
-                                              <!-- inline-facts  -->
-                                            <div class="inline-facts-wrap">
-                                                <div class="inline-facts">
-                                                    <div class="milestone-counter">
-                                                        <div class="stats animaper">
-                                                            <div class="num" data-content="0" data-num="25">0</div>
-                                                        </div>
-                                                    </div>
-                                                    <h6>Collaborateurs</h6>
-                                                </div>
-                                            </div>
-                                            <!-- inline-facts end --> 
-                                            <!-- inline-facts -->
-                                            <div class="inline-facts-wrap">
-                                                <div class="inline-facts">
-                                                    <div class="milestone-counter">
-                                                        <div class="stats animaper">
-                                                            <div class="num" data-content="0" data-num="145">0</div>
-                                                        </div>
-                                                    </div>
-                                                    <h6>Projets terminés</h6>
-                                                </div>
-                                            </div>
-                                            <!-- inline-facts end -->
-                                            <!-- inline-facts  -->
-                                            <div class="inline-facts-wrap">
-                                                <div class="inline-facts">
-                                                    <div class="milestone-counter">
-                                                        <div class="stats animaper">
-                                                            <div class="num" data-content="0" data-num="357">0</div>
-                                                        </div>
-                                                    </div>
-                                                    <h6>Clients satisfaits</h6>
-                                                </div>
-                                            </div>
-                                            <!-- inline-facts end -->
-                                            <!-- inline-facts  -->
-                                            <div class="inline-facts-wrap">
-                                                <div class="inline-facts">
-                                                    <div class="milestone-counter">
-                                                        <div class="stats animaper">
-                                                            <div class="num" data-content="0" data-num="1825">0</div>
-                                                        </div>
-                                                    </div>
-                                                    <h6>Heures de travail</h6>
-                                                </div>
-                                            </div>
-                                            <!-- inline-facts end -->
-                                          
-                                        </div>
+                                        <?php /* Compteurs temporairement masqués en attendant les données vérifiées du client */ ?>
                                     </div>
                                     <div class="section-number">
                                         <span>0</span>1<strong>.</strong>
