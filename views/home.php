@@ -280,12 +280,12 @@
                                                         <div class="team-info-num">01.</div>
                                                     </div>
                                                     <div class="serv-text">
-                                                        <h4><a href="" class="ajax">Conseils</a></h4>
-                                                        <p> Accompagnement, traitement, suivi et conseils pratiques et techniques dans : </p>
+                                                        <h4><a href="conseils" class="ajax"><?= __('nav_conseils') ?></a></h4>
+                                                        <p> <?= i18n::isEn() ? 'Practical support and guides to invest safely in Cameroon:' : 'Accompagnement, suivi et guides pratiques pour investir en toute confiance :' ?> </p>
                                                         <ul>
-                                                            <li><a href="#">Les procédures foncières</a></li>
-                                                            <li><a href="#">Les procédures immobilières</a></li>
-                                                           
+                                                            <li><a href="conseils?article=1" class="ajax"><?= i18n::isEn() ? 'Investing from abroad' : 'Investir au Cameroun depuis l’étranger' ?></a></li>
+                                                            <li><a href="conseils?article=2" class="ajax"><?= i18n::isEn() ? 'Urban vs peri-urban land' : 'Terrain urbain ou périurbain : lequel choisir ?' ?></a></li>
+                                                            <li><a href="conseils?article=3" class="ajax"><?= i18n::isEn() ? '5 checks before paying a deposit' : 'Les 5 vérifications avant de verser une avance' ?></a></li>
                                                         </ul>
                                                         <a href="conseils" class="serv-link ajax"><?= __("btn_details") ?></a>
                                                     </div>

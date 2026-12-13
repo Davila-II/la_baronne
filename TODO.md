@@ -5,13 +5,13 @@ Source : [correction/mae saisie.pdf](correction/mae%20saisie.pdf) & [correction/
 ---
 
 ## 1. Conseils Immobiliers (Prioritaire)
-- [ ] Refondre `views/conseils.php` selon la maquette (titre **CONSEILS IMMOBILIERS**, sous-titre *"Mieux comprendre l'immobilier pour investir en toute confiance."*, cartes numérotées `01.`, `02.`, `03.` avec vignette, titre, court résumé et lien *"Lire le conseil →"*).
-- [ ] Intégrer les 3 articles détaillés du PDF (avec titre accrocheur, intro courte, explications pratiques, encadré **Le Conseil DjoKhouse**, et bouton CTA *"Vous avez un projet immobilier ? Contactez notre équipe."*) :
+- [x] Refondre `views/conseils.php` selon la maquette (titre **CONSEILS IMMOBILIERS**, sous-titre *"Mieux comprendre l'immobilier pour investir en toute confiance."*, cartes numérotées `01.`, `02.`, `03.` avec vignette, titre, court résumé et lien *"Lire le conseil →"*).
+- [x] Intégrer les 3 articles détaillés du PDF (avec titre accrocheur, intro courte, explications pratiques, encadré **Le Conseil DjoKhouse**, et bouton CTA *"Vous avez un projet immobilier ? Contactez notre équipe."*) :
   - `01.` Investir au Cameroun depuis l'étranger : quelles précautions prendre ?
   - `02.` Terrain en zone urbaine ou périurbaine : lequel choisir ?
   - `03.` Les 5 vérifications à effectuer avant de verser une avance pour un terrain
-- [ ] Corriger les coquilles rédactionnelles des textes issus du PDF.
-- [ ] Relier la section Conseils depuis la page d'accueil (`views/home.php`).
+- [x] Corriger les coquilles rédactionnelles des textes issus du PDF.
+- [x] Relier la section Conseils depuis la page d'accueil (`views/home.php`).
 
 ## 2. Suppression des textes de démonstration & coquilles
 - [ ] Supprimer les `Lorem ipsum` et faux profils d'équipe (`David Gray`, `Alica Limishko`, `Olivia Edminton`, `Kevin Brunt`, numéro `03.` dupliqué) dans `views/home.php` et `views/service.php`.
