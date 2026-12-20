@@ -181,7 +181,7 @@
                                     <div class="container">
                                         <div class="section-title fl-wrap">
                                             <h2><?= __("sec_about_title") ?></h2>
-                                            <p style="max-width:600px !important">DjoKhouse SCI est un bureau d'étude topographique et immobilier de sol et de structure dédié à l'habitat individuel, implanté dans la ville de Douala au Cameroun. Du sol à la structure et de la conception à l'exécution, nous vous accompagnons et vous conseillons dans vos projets de construction ou de rénovation. Nous assurons nos prestations dans le respect de la réglementation  et des normes en vigueur.  </p>
+                                            <p style="max-width:600px !important"><?= __("sec_about_text") ?></p>
                                             <div class="sec-title_dec"></div>
                                         </div>
                                         <div class="row">
@@ -193,12 +193,12 @@
                                             <div class="col-md-7">
                                                 <div class="text-block fl-wrap">
                                                     <h4 class="text-block_subtitle"><?= __("sec_about_subtitle") ?></h4>
-                                                    <p>Proposer un service complet, efficace et original correspondant au métier de DjoKhouse SCI et à son rôle de conseil dans les multiples domaines de sa compétence.</p>
-                                                    <p>Former une équipe pluridisciplinaire expérimentée appliquant des méthodes évolutives (expérience traditionnelle complétée par les nouvelles technologies et l’acquisition de nouvelles compétences).</p>
-                                                    <p>Adopter une organisation administrative et fonctionnelle propre à répondre à tous les besoins des clients publics ou privés, locaux, nationaux ou internationaux.</p>
-                                                    <p>Grâce à cette organisation, DjoKhouse SCI est aujourd’hui à même d’intervenir ponctuellement ou globalement sur n’importe quel chantier, quelles que soient les techniques à utiliser.  </p>
+                                                    <p><?= __("sec_about_p1") ?></p>
+                                                    <p><?= __("sec_about_p2") ?></p>
+                                                    <p><?= __("sec_about_p3") ?></p>
+                                                    <p><?= __("sec_about_p4") ?></p>
                                                     
-                                                    <a href="about" class="btn float-btn custom-scroll-link"><?= __("btn_more") ?></a>
+                                                    <a href="about" class="btn float-btn ajax"><?= __("btn_more") ?></a>
                                                 </div>
                                             </div>
                                         </div>
@@ -231,6 +231,20 @@
                                             <div class="swiper-container">
                                                 <div class="swiper-wrapper">
                                                     <?php 
+                                                    $homeIsEn = i18n::isEn();
+                                                    $homeCatMap = [
+                                                        'Terrain' => __('filter_land'),
+                                                        'Urbanisme' => __('filter_urban'),
+                                                        'Topographie' => __('filter_topo'),
+                                                        'Bornage' => __('filter_bornage'),
+                                                        'Maison' => __('filter_house'),
+                                                        'Prestation' => __('filter_services'),
+                                                    ];
+                                                    $homeTypeMap = [
+                                                        'Vente' => $homeIsEn ? 'For Sale' : 'Vente',
+                                                        'En cours' => $homeIsEn ? 'In Progress' : 'En cours',
+                                                        'Projet réalisé' => $homeIsEn ? 'Completed' : 'Projet réalisé',
+                                                    ];
                                                     $homeProps = Database::fetchAll("SELECT * FROM properties ORDER BY is_featured DESC, id DESC LIMIT 6");
                                                     foreach ($homeProps as $idx => $hp): 
                                                     ?>
@@ -240,7 +254,7 @@
                                                             <div class="fet_pr-carousel-box-media fl-wrap">
                                                                 <div class="bg par-elem" data-bg="<?= htmlspecialchars($hp['image']) ?>" data-swiper-parallax="10%"></div>
                                                                 <div class="overlay"></div>
-                                                                <div class="grid-det_category"><a href="portfolio"><?= htmlspecialchars($hp['category']) ?></a> <a href="portfolio"><?= htmlspecialchars($hp['type']) ?></a></div>
+                                                                <div class="grid-det_category"><a href="portfolio" class="ajax"><?= htmlspecialchars($homeCatMap[$hp['category']] ?? $hp['category']) ?></a> <a href="portfolio" class="ajax"><?= htmlspecialchars($homeTypeMap[$hp['type']] ?? $hp['type']) ?></a></div>
                                                                 <div class="grid-det_num"><?= sprintf('%02d.', $idx + 1) ?></div>
                                                             </div>
                                                             <div class="fet_pr-carousel-box-text fl-wrap">
@@ -296,15 +310,26 @@
                                                         <div class="team-info-num">02.</div>
                                                     </div>
                                                     <div class="serv-text">
-                                                        <h4><a href="" class="ajax">Urbanisme</a></h4>
-                                                        <p> Sollicitez les services de DjoKhouse SCI pour des projets relatifs à l’urbanisme. Nous sommes en mesure d’intervenir dans différents domaines.</p>
-                                                        <ul>
-                                                            <li>Création de lotissement</li>
-                                                            <li>Aménagement sur terrain rural / urbain</li>
-                                                            <li>Achat et vente de terrain</li>
-                                                            <li>Rédaction de la demande du certificat d'urbanisme</li>
-                                                             <li>Rédaction du dossier pour le permis de construire ou d'aménager</li>
-                                                        </ul>
+                                                        <h4><a href="urbanisme" class="ajax"><?= __('nav_urbanisme') ?></a></h4>
+                                                        <?php if (i18n::isEn()): ?>
+                                                            <p>Call on DjoKhouse SCI for urban planning and land development projects across Cameroon:</p>
+                                                            <ul>
+                                                                <li>Subdivision creation</li>
+                                                                <li>Urban &amp; rural land development</li>
+                                                                <li>Purchase and sale of verified plots</li>
+                                                                <li>Urban planning certificate applications</li>
+                                                                <li>Building &amp; development permit files</li>
+                                                            </ul>
+                                                        <?php else: ?>
+                                                            <p>Sollicitez les services de DjoKhouse SCI pour des projets relatifs à l’urbanisme. Nous sommes en mesure d’intervenir dans différents domaines :</p>
+                                                            <ul>
+                                                                <li>Création de lotissement</li>
+                                                                <li>Aménagement sur terrain rural / urbain</li>
+                                                                <li>Achat et vente de terrain</li>
+                                                                <li>Rédaction de la demande du certificat d'urbanisme</li>
+                                                                <li>Rédaction du dossier pour le permis de construire ou d'aménager</li>
+                                                            </ul>
+                                                        <?php endif; ?>
                                                         <a href="urbanisme" class="serv-link ajax"><?= __("btn_details") ?></a>
                                                     </div>
                                                 </div>
@@ -316,16 +341,26 @@
                                                         <div class="team-info-num">03.</div>
                                                     </div>
                                                     <div class="serv-text">
-                                                        <h4><a href="" class="ajax">Topographie</a></h4>
-                                                        <p> Faites confiance à DjoKhouse SCI pour tous travaux de topographie sur tout l'étendue du territoire camerounais. Nous proposons nos services pour :  </p>
-                                                        <ul>
-                                                            <li>Conception et réalisation en génie civil (plans architecturaux, plans topographiques, etc.)</li>
-                                                            <li>Suivi et contrôles des travaux topographiques et bâtiments (BTP)</li>
-                                                            <li>Traitement et suivi du dossier technique</li>
-                                                            <li>Division de parcelle</li>
-
-                                                            <li>Autres travaux topographiques : Levé topographique, Nivellement, le contrôle de stabilité, la coupe,etc.</li>
-                                                        </ul>
+                                                        <h4><a href="topographie" class="ajax"><?= __('nav_topographie') ?></a></h4>
+                                                        <?php if (i18n::isEn()): ?>
+                                                            <p>Trust DjoKhouse SCI for all topographical and surveying work throughout Cameroon:</p>
+                                                            <ul>
+                                                                <li>Civil engineering design (architectural &amp; topographical plans)</li>
+                                                                <li>Supervision and control of topographical &amp; BTP works</li>
+                                                                <li>Processing and follow-up of technical files</li>
+                                                                <li>Plot division and parceling</li>
+                                                                <li>Topographic surveys, leveling, stability control &amp; cross-sections</li>
+                                                            </ul>
+                                                        <?php else: ?>
+                                                            <p>Faites confiance à DjoKhouse SCI pour tous travaux de topographie sur toute l’étendue du territoire camerounais. Nous proposons nos services pour :</p>
+                                                            <ul>
+                                                                <li>Conception et réalisation en génie civil (plans architecturaux, plans topographiques, etc.)</li>
+                                                                <li>Suivi et contrôles des travaux topographiques et bâtiments (BTP)</li>
+                                                                <li>Traitement et suivi du dossier technique</li>
+                                                                <li>Division de parcelle</li>
+                                                                <li>Autres travaux topographiques : levé topographique, nivellement, contrôle de stabilité, coupe, etc.</li>
+                                                            </ul>
+                                                        <?php endif; ?>
                                                         <a href="topographie" class="serv-link ajax"><?= __("btn_details") ?></a>
                                                     </div>
                                                 </div>
@@ -337,15 +372,26 @@
                                                         <div class="team-info-num">04.</div>
                                                     </div>
                                                     <div class="serv-text">
-                                                        <h4><a href="" class="ajax">Bornage</a></h4>
-                                                        <p> Le bornage de terrain fait partie des prestations proposées par le bureau d'étude DjoKhouse SCI. Nous avons l’expérience et le savoir-faire requis pour cette tâche.Sollicitez nos services pour un bornage à l’amiable. Cela vous permet de connaître exactement la surface et les limites de votre propriété, tout en prévenant des problèmes de voisinage. Nous intervenons notamment :</p>
-                                                        <ul>
-                                                            <li>Avant des travaux de construction, surtout si le terrain est issu d’un lotissement</li>
-                                                            <li>Avant l’édification d’une clôture</li>
-                                                            <li>Avant la plantation d’arbres ou l’aménagement près des limites de la propriété</li>
-                                                             <li>Suite à la division d’un terrain bâti</li>
-                                                             <li>Pour le traitement des dossiers de bornage.</li>
-                                                        </ul>
+                                                        <h4><a href="bornage" class="ajax"><?= __('nav_bornage') ?></a></h4>
+                                                        <?php if (i18n::isEn()): ?>
+                                                            <p>Our team performs amicable land demarcation to establish your exact boundaries and prevent neighborhood disputes:</p>
+                                                            <ul>
+                                                                <li>Before construction work, especially in subdivisions</li>
+                                                                <li>Before building a perimeter fence</li>
+                                                                <li>Before planting or landscaping near boundaries</li>
+                                                                <li>Following the division of a built plot</li>
+                                                                <li>Full processing of demarcation files</li>
+                                                            </ul>
+                                                        <?php else: ?>
+                                                            <p>Sollicitez nos services pour un bornage à l’amiable afin de connaître exactement la surface et les limites de votre propriété tout en prévenant les litiges de voisinage. Nous intervenons notamment :</p>
+                                                            <ul>
+                                                                <li>Avant des travaux de construction, surtout si le terrain est issu d’un lotissement</li>
+                                                                <li>Avant l’édification d’une clôture</li>
+                                                                <li>Avant la plantation d’arbres ou l’aménagement près des limites de la propriété</li>
+                                                                <li>Suite à la division d’un terrain bâti</li>
+                                                                <li>Pour le traitement des dossiers de bornage</li>
+                                                            </ul>
+                                                        <?php endif; ?>
                                                         <a href="bornage" class="serv-link ajax"><?= __("btn_details") ?></a>
                                                     </div>
                                                 </div>
@@ -357,56 +403,47 @@
                                                         <div class="team-info-num">05.</div>
                                                     </div>
                                                     <div class="serv-text">
-                                                        <h4><a href="decoration" class="ajax">Prestations de services</a></h4>
-                                                        <p> Avec son équipe de professionnels qualifiés, DjoKhouse SCI répond favorablement aux demandes des particuliers, des entreprises et des administrations. Nous sommes à votre service pour la réalisation de divers travaux dans divers domaines à savoir : </p>
-                                                        <ul>
-                                                            <li>BTP</li>
-                                                            <li>Design et décoration d'intérieur</li>
-                                                            <li>Suivi des gros et moyens oeuvres</li>
-                                                            <li>Recherche de prestataires</li>
-                                                        </ul>
+                                                        <h4><a href="prestation" class="ajax"><?= __('nav_prestation') ?></a></h4>
+                                                        <?php if (i18n::isEn()): ?>
+                                                            <p>With qualified professionals, DjoKhouse SCI serves individuals, companies, and public administrations:</p>
+                                                            <ul>
+                                                                <li>Construction &amp; Civil Works (BTP)</li>
+                                                                <li>Interior design and decoration</li>
+                                                                <li>Site supervision of structural and finishing works</li>
+                                                                <li>Sourcing and coordination of vetted contractors</li>
+                                                            </ul>
+                                                        <?php else: ?>
+                                                            <p>Avec son équipe de professionnels qualifiés, DjoKhouse SCI répond favorablement aux demandes des particuliers, des entreprises et des administrations :</p>
+                                                            <ul>
+                                                                <li>BTP</li>
+                                                                <li>Design et décoration d’intérieur</li>
+                                                                <li>Suivi des gros et moyens œuvres</li>
+                                                                <li>Recherche de prestataires</li>
+                                                            </ul>
+                                                        <?php endif; ?>
                                                         <a href="prestation" class="serv-link ajax"><?= __("btn_details") ?></a>
                                                     </div>
                                                 </div>
                                                 <!-- serv-item end -->      									
                                             </div>
                                             <!-- serv-wrap end -->
-                                            <h4 class="text-block_subtitle">Demande de renseignement ou devis, réponse rapide</h4>
-                                            <a href="contact" class="btn float-btn ajax  "><span>Contactez-Nous</span></a>
+                                            <h4 class="text-block_subtitle"><?= i18n::isEn() ? 'Need information or a quote? Fast response guaranteed' : 'Demande de renseignement ou devis, réponse rapide' ?></h4>
+                                            <a href="contact" class="btn float-btn ajax"><span><?= __("btn_contact_us") ?></span></a>
                                         </div>
                                     </div>
                                     <div class="section-number">  <span>0</span>2<strong>.</strong></div>
                                 </section>
                                 <!-- section end-->	
                                 <!-- section-->	
-                                <section class="dark-bg sec-car scroll-con-sec">
-                                    <div class="container">
-                                        <div class="row">
-                                            <div class="col-md-6">
-                                                <div class="video-promo-text fl-wrap mar-top">
-                                                    <h3>Notre vidéo de  <strong>Présentation</strong></h3>
-                                                    <p>Tout savoir sur DjoKhouse SCI et ses activités</p>
-                                                    <a href="#" class="btn float-btn   "><span>Notre chaine youtube</span></a>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-6">
-                                                <div class="video-box dec-img fl-wrap">
-                                                    <img src="images/folio/18.jpg" alt="" class="respimg">
-                                                    <a class="video-box-btn image-popup" href="https://vimeo.com/34741214"><i class="fas fa-play"></i></a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </section>
+                                <?php /* Bloc vidéo masqué tant que la vidéo officielle DjoKhouse n'est pas fournie */ ?>
                                 <!-- section  end-->			
                                 <!-- section  -->				
                                 <section class="scroll-con-sec" id="sec4" style="padding-bottom: 0px">
                                     <div class="container">
                                         <div class="section-title fl-wrap">
-                                            <h2>Notre équipe <strong>d'experts</strong></h2>
-                                            <p>Une équipe pluridisciplinaire pour mieux vous servir sur tous les domaines d'activité du cabinet. </p>
-
-                                              <p>  Des compétences et une expérience qui nous rendent leader dans notre domaine et mis à la disposition de nos clients. </p>
+                                            <h2><?= i18n::isEn() ? 'Our Team of <strong>Experts</strong>' : 'Notre équipe <strong>d’experts</strong>' ?></h2>
+                                            <p><?= i18n::isEn() ? 'A multidisciplinary team dedicated to serving you across all our areas of expertise.' : 'Une équipe pluridisciplinaire pour mieux vous servir sur tous les domaines d’activité du cabinet.' ?></p>
+                                            <p><?= i18n::isEn() ? 'Proven skills and experience put at the service of our clients in Cameroon and abroad.' : 'Des compétences et une expérience mises à la disposition de nos clients au Cameroun et dans la diaspora.' ?></p>
                                         </div>
                                     </div>
                                     <div class="section-number"> <span>0</span>4<strong>.</strong></div>
@@ -474,11 +511,11 @@
                                     <div class="page-scroll-nav fl-wrap">
                                         <nav class="scroll-init color2-bg">
                                             <ul class="no-list-style">
-                                                <li><a class="scroll-link fbgs actscr-link" href="#sec1" data-bgscr="images/bg/long/5.jpg" data-bgtex="01. Presentation"><span>Présentation</span></a></li>
-                                                <li><a class="scroll-link fbgs" href="#sec2" data-bgscr="images/bg/long/6.jpg" data-bgtex="02. Porfolio"><span>Projets</span></a></li>
+                                                <li><a class="scroll-link fbgs actscr-link" href="#sec1" data-bgscr="images/bg/long/5.jpg" data-bgtex="01. <?= i18n::isEn() ? 'Presentation' : 'Présentation' ?>"><span><?= i18n::isEn() ? 'Presentation' : 'Présentation' ?></span></a></li>
+                                                <li><a class="scroll-link fbgs" href="#sec2" data-bgscr="images/bg/long/6.jpg" data-bgtex="02. <?= i18n::isEn() ? 'Projects' : 'Projets' ?>"><span><?= i18n::isEn() ? 'Projects' : 'Projets' ?></span></a></li>
                                                 <li><a class="scroll-link fbgs" href="#sec3" data-bgscr="images/bg/long/7.jpg" data-bgtex="03. Services"><span>Services</span></a></li>
-                                                <li><a class="scroll-link fbgs" href="#sec4" data-bgscr="images/bg/long/8.jpg" data-bgtex="04. Equipe"><span>Equipe</span></a></li>
-                                                <li><a class="scroll-link fbgs" href="#sec5" data-bgscr="images/bg/long/1.jpg" data-bgtex="05. Témoignages"><span>Témoignages</span></a></li>
+                                                <li><a class="scroll-link fbgs" href="#sec4" data-bgscr="images/bg/long/8.jpg" data-bgtex="04. <?= i18n::isEn() ? 'Team' : 'Équipe' ?>"><span><?= i18n::isEn() ? 'Team' : 'Équipe' ?></span></a></li>
+                                                <li><a class="scroll-link fbgs" href="#sec5" data-bgscr="images/bg/long/1.jpg" data-bgtex="05. <?= i18n::isEn() ? 'Testimonials' : 'Témoignages' ?>"><span><?= i18n::isEn() ? 'Testimonials' : 'Témoignages' ?></span></a></li>
                                             </ul>
                                         </nav>
                                     </div>
