@@ -19,21 +19,25 @@ Source : [correction/mae saisie.pdf](correction/mae%20saisie.pdf) & [correction/
 - [x] Corriger les coquilles visibles (`Présentaion` → `Présentation`, `Conatctez-Nous` → `Contactez-nous`).
 
 ## 3. Visibilité réseaux sociaux, accès rapide contacts & RCCM
-- [x] Remplacer les mentions textuelles `Fb`, `In`, `Wa` dans `views/footer.php` par de vrais logos/icônes cliquables (Facebook, Instagram, LinkedIn, WhatsApp).
-- [x] Ajouter un accès rapide aux coordonnées et au contact WhatsApp (`views/header.php` / `views/footer.php` / `views/contact.php`) orientant vers le bon interlocuteur.
+- [x] Remplacer les mentions textuelles `Fb`, `In`, `Wa` dans `views/footer.php` **et `views/header.php`** par les logos officiels cliquables (`images/social/`, issus de `logo reseaux/` : Facebook, Instagram, LinkedIn, WhatsApp) et corriger le contraste dans `css/light.css`.
+- [x] Renseigner les liens officiels Facebook, Instagram, LinkedIn et le numéro WhatsApp (`+237 6 89 18 94 84`) dans `data/djokhouse.db`, `models/Database.php`, et `supabase_migration.sql`.
+- [x] Ajouter un accès rapide aux coordonnées et au contact WhatsApp (`views/footer.php` / `views/contact.php` / pages services) + champ `whatsapp` éditable dans `views/admin.php`.
 - [x] Ajouter le champ **numéro RCCM** et mentions légales d'immatriculation dans `site_settings` / `views/admin.php` et l'afficher dans `views/footer.php` (valeur exacte à renseigner par le client).
 
 ## 4. FAQ & Fiche détaillée des biens / terrains
 - [x] Créer une page/section **Foire aux questions (FAQ)** (`views/faq.php` + route `faq` dans `index.php` + lien menu) couvrant : visite d'un terrain, documents à vérifier, étapes d'une acquisition, bornage et modalités de contact.
-- [x] Enrichir la fiche détaillée des biens (`views/projetdetail.php` + `views/admin.php`) : référence du bien, localisation, superficie, prix & modalités de négociation, informations foncières vérifiées, et contact direct du responsable.
+- [x] Enrichir la fiche détaillée des biens (`views/projetdetail.php` + `views/admin.php`) : référence du bien, localisation, superficie, prix & modalités de négociation, informations foncières vérifiées, galerie multi-photos et contact direct du responsable.
+- [x] Sécuriser `views/admin.php` (échappement JSON dans `editProperty` / `editService` et suppression de l'indice mot de passe par défaut).
 
 ## 5. Compteurs, Services & Version anglaise
 - [x] Masquer ou remplacer les compteurs non vérifiés (`25`, `145`, `357`, `1825` démarrant à `0`) dans `views/about.php`.
-- [x] Détailler les prestations, étapes principales et contact du service compétent sur les pages services (`urbanisme.php`, `topographie.php`, `bornage.php`, `prestation.php`).
-- [x] Harmoniser et compléter `langs/fr.php` et `langs/en.php` (notamment pour Conseils Immobiliers, FAQ, et labels des biens).
+- [x] Détailler les prestations, étapes principales et contact du service compétent sur les pages services (`urbanisme.php`, `topographie.php`, `bornage.php`, `prestation.php`) et remplacer `views/service.php` (ex-Lorem Ipsum) par une vue bilingue réelle.
+- [x] Nettoyer `views/home.php` (liens cassés `decoration`/`""`, vidéo démo Vimeo masquée, typo `Porfolio`, blocs traduits FR/EN), ajouter la clé manquante `sec_about_p4` (`langs/fr.php`, `langs/en.php`) et corriger l'accumulation `?lang=` dans le sélecteur de langue.
+- [x] Créer `supabase_migration.sql` pour aligner le schéma PostgreSQL en production.
 
 ## 6. À valider / fournir par le client
-- [ ] Confirmer la dénomination juridique officielle (**SCI** vs **SARL**) avant uniformisation globale.
+- [ ] Confirmer la dénomination juridique officielle (**SCI** vs **SARL** — les profils Instagram/LinkedIn portent la mention `SARL`) avant uniformisation globale.
 - [ ] Fournir le numéro **RCCM** officiel et les coordonnées exactes des responsables par service.
-- [ ] Fournir les photographies réelles et fiches complètes des réalisations (nature, localisation, état d'avancement) et les chiffres exacts pour les statistiques.
+- [ ] Fournir les photographies réelles et fiches complètes des réalisations (nature, localisation, état d'avancement), la vidéo officielle de présentation, l'équipe réelle et les chiffres exacts pour les statistiques.
 - [ ] Préciser le besoin : *"Au niveau de la documentation : classer certains titres par ordre topographique"*.
+- [ ] Exécuter `supabase_migration.sql` dans Supabase SQL Editor lors du déploiement et changer le mot de passe admin par défaut.
