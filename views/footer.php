@@ -63,22 +63,25 @@ $aboutDisplay = $isEn ? __('sec_about_text') : ($site_settings['about_summary'] 
                                     <span> &#169; <?= date('Y') ?> <?= htmlspecialchars($site_settings['site_name']) ?> &bull; <?= htmlspecialchars($sloganDisplay) ?><?php if (!empty($site_settings['rccm'])): ?> &bull; RCCM : <?= htmlspecialchars($site_settings['rccm']) ?><?php endif; ?>. <?= __('footer_rights') ?> &bull; <a href="index.php?page=admin" style="opacity:0.6; text-decoration:underline;"><?= __('footer_admin_link') ?></a></span>
                                 </div>
                                 <div class="footer-solcial">
-                                    <ul style="display:flex; gap:10px; align-items:center;">
-                                        <?php if (!empty($site_settings['facebook'])): ?>
-                                            <li><a href="<?= htmlspecialchars($site_settings['facebook']) ?>" target="_blank" rel="noopener" title="Facebook" aria-label="Facebook" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:#1877f2;color:#fff;font-size:15px;"><i class="fab fa-facebook-f"></i></a></li>
+                                    <?php
+                                    $ftrFb = $site_settings['facebook'] ?? 'https://www.facebook.com/profile.php?id=61596934201821&mibextid=rS40aB7S9Ucbxw6v';
+                                    $ftrIg = $site_settings['instagram'] ?? 'https://www.instagram.com/djokhousesarl?cnvx=MW5sOHAzMmZpY2k0eQ==';
+                                    $ftrIn = $site_settings['linkedin'] ?? 'https://www.linkedin.com/in/djokhouse-sarl-059209452?utm_source=share_via&utm_content=profile&utm_medium=member_android';
+                                    $waNumber = !empty($site_settings['whatsapp']) ? $site_settings['whatsapp'] : ($site_settings['phone2'] ?? '+237 6 89 18 94 84');
+                                    $waDigits = preg_replace('/[^0-9]/', '', $waNumber);
+                                    ?>
+                                    <ul class="djok-social-list djok-social-horizontal">
+                                        <?php if (!empty($ftrFb)): ?>
+                                            <li><a href="<?= htmlspecialchars($ftrFb) ?>" target="_blank" rel="noopener" title="Facebook" aria-label="Facebook"><img src="images/social/facebook.jpeg" alt="Facebook"></a></li>
                                         <?php endif; ?>
-                                        <?php if (!empty($site_settings['instagram'])): ?>
-                                            <li><a href="<?= htmlspecialchars($site_settings['instagram']) ?>" target="_blank" rel="noopener" title="Instagram" aria-label="Instagram" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:#e4405f;color:#fff;font-size:15px;"><i class="fab fa-instagram"></i></a></li>
+                                        <?php if (!empty($ftrIg)): ?>
+                                            <li><a href="<?= htmlspecialchars($ftrIg) ?>" target="_blank" rel="noopener" title="Instagram" aria-label="Instagram"><img src="images/social/instagram.jpeg" alt="Instagram"></a></li>
                                         <?php endif; ?>
-                                        <?php if (!empty($site_settings['linkedin'])): ?>
-                                            <li><a href="<?= htmlspecialchars($site_settings['linkedin']) ?>" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:#0a66c2;color:#fff;font-size:15px;"><i class="fab fa-linkedin-in"></i></a></li>
+                                        <?php if (!empty($ftrIn)): ?>
+                                            <li><a href="<?= htmlspecialchars($ftrIn) ?>" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><img src="images/social/linkedin.jpeg" alt="LinkedIn"></a></li>
                                         <?php endif; ?>
-                                        <?php
-                                        $waNumber = !empty($site_settings['whatsapp']) ? $site_settings['whatsapp'] : ($site_settings['phone2'] ?? $site_settings['phone'] ?? '');
-                                        $waDigits = preg_replace('/[^0-9]/', '', $waNumber);
-                                        if (!empty($waDigits)):
-                                        ?>
-                                            <li><a href="https://wa.me/<?= $waDigits ?>" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:#25d366;color:#fff;font-size:16px;"><i class="fab fa-whatsapp"></i></a></li>
+                                        <?php if (!empty($waDigits)): ?>
+                                            <li><a href="https://wa.me/<?= $waDigits ?>" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp"><img src="images/social/whatsapp.jpeg" alt="WhatsApp"></a></li>
                                         <?php endif; ?>
                                     </ul>
                                 </div>
@@ -106,15 +109,15 @@ $aboutDisplay = $isEn ? __('sec_about_text') : ($site_settings['about_summary'] 
         </div>
         <!-- Main end -->
         <?php
-        $quickWa = !empty($site_settings['whatsapp']) ? $site_settings['whatsapp'] : ($site_settings['phone2'] ?? $site_settings['phone'] ?? '');
+        $quickWa = !empty($site_settings['whatsapp']) ? $site_settings['whatsapp'] : ($site_settings['phone2'] ?? '+237 6 89 18 94 84');
         $quickWaDigits = preg_replace('/[^0-9]/', '', $quickWa);
         ?>
         <div style="position:fixed; right:20px; bottom:20px; z-index:9999; display:flex; flex-direction:column; gap:10px; align-items:flex-end;">
             <?php if (!empty($quickWaDigits)): ?>
                 <a href="https://wa.me/<?= $quickWaDigits ?>" target="_blank" rel="noopener"
                    title="<?= $isEn ? 'Chat on WhatsApp' : 'Discuter sur WhatsApp' ?>"
-                   style="display:inline-flex; align-items:center; gap:8px; background:#25d366; color:#fff; padding:10px 16px; border-radius:999px; font-weight:700; font-size:13px; text-decoration:none; box-shadow:0 8px 20px rgba(0,0,0,0.22);">
-                    <i class="fab fa-whatsapp" style="font-size:18px;"></i>
+                   style="display:inline-flex; align-items:center; gap:8px; background:#25d366; color:#fff; padding:8px 14px 8px 8px; border-radius:999px; font-weight:700; font-size:13px; text-decoration:none; box-shadow:0 8px 20px rgba(0,0,0,0.22);">
+                    <img src="images/social/whatsapp.jpeg" alt="WhatsApp" style="width:24px; height:24px; border-radius:50%; object-fit:cover; background:#fff; display:block;">
                     <span>WhatsApp</span>
                 </a>
             <?php endif; ?>

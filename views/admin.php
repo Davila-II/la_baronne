@@ -741,8 +741,12 @@ if ($isLoggedIn) {
                             <input type="text" name="phone" class="form-control" value="<?= htmlspecialchars($settings['phone']) ?>" required>
                         </div>
                         <div class="form-group">
-                            <label>Téléphone secondaire (WhatsApp)</label>
+                            <label>Téléphone secondaire</label>
                             <input type="text" name="phone2" class="form-control" value="<?= htmlspecialchars($settings['phone2'] ?? '') ?>">
+                        </div>
+                        <div class="form-group">
+                            <label>Numéro WhatsApp officiel</label>
+                            <input type="text" name="whatsapp" class="form-control" placeholder="+237 6 89 18 94 84" value="<?= htmlspecialchars($settings['whatsapp'] ?? '') ?>">
                         </div>
                         <div class="form-group">
                             <label>Email de contact officiel</label>

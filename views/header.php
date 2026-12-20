@@ -42,10 +42,31 @@
                 <div class="progress-bar-wrap">
                     <div class="progress-bar color-bg"></div>
                 </div>
+                <?php
+                global $site_settings;
+                if (empty($site_settings)) {
+                    $site_settings = Database::fetchOne("SELECT * FROM site_settings WHERE id = 1");
+                }
+                $hdrFb = $site_settings['facebook'] ?? 'https://www.facebook.com/profile.php?id=61596934201821&mibextid=rS40aB7S9Ucbxw6v';
+                $hdrIg = $site_settings['instagram'] ?? 'https://www.instagram.com/djokhousesarl?cnvx=MW5sOHAzMmZpY2k0eQ==';
+                $hdrIn = $site_settings['linkedin'] ?? 'https://www.linkedin.com/in/djokhouse-sarl-059209452?utm_source=share_via&utm_content=profile&utm_medium=member_android';
+                $hdrWaRaw = !empty($site_settings['whatsapp']) ? $site_settings['whatsapp'] : ($site_settings['phone2'] ?? '+237 6 89 18 94 84');
+                $hdrWaDigits = preg_replace('/[^0-9]/', '', $hdrWaRaw);
+                ?>
                 <div class="header_social">
-                    <ul>
-                        <li><a href="#" target="_blank">Fb</a></li>
-                        <li><a href="#" target="_blank">In</a></li>
+                    <ul class="djok-social-list djok-social-vertical">
+                        <?php if (!empty($hdrFb)): ?>
+                            <li><a href="<?= htmlspecialchars($hdrFb) ?>" target="_blank" rel="noopener" title="Facebook" aria-label="Facebook"><img src="images/social/facebook.jpeg" alt="Facebook"></a></li>
+                        <?php endif; ?>
+                        <?php if (!empty($hdrIg)): ?>
+                            <li><a href="<?= htmlspecialchars($hdrIg) ?>" target="_blank" rel="noopener" title="Instagram" aria-label="Instagram"><img src="images/social/instagram.jpeg" alt="Instagram"></a></li>
+                        <?php endif; ?>
+                        <?php if (!empty($hdrIn)): ?>
+                            <li><a href="<?= htmlspecialchars($hdrIn) ?>" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><img src="images/social/linkedin.jpeg" alt="LinkedIn"></a></li>
+                        <?php endif; ?>
+                        <?php if (!empty($hdrWaDigits)): ?>
+                            <li><a href="https://wa.me/<?= $hdrWaDigits ?>" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp"><img src="images/social/whatsapp.jpeg" alt="WhatsApp"></a></li>
+                        <?php endif; ?>
                     </ul>
                 </div>
                 <!-- share-button -->

@@ -212,19 +212,21 @@ class Database {
         $count = $db->query("SELECT COUNT(*) FROM site_settings")->fetchColumn();
         if ($count == 0) {
             $stmt = $db->prepare("
-                INSERT INTO site_settings (site_name, slogan, phone, phone2, email, address, about_summary, facebook, linkedin, whatsapp)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                INSERT INTO site_settings (site_name, slogan, phone, phone2, email, address, about_summary, facebook, instagram, linkedin, whatsapp, rccm)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             ");
             $stmt->execute([
                 'DjoKhouse SCI',
                 'Un Camerounais, un terrain',
                 '(+237) 696 052 390',
-                '(+237) 670 123 456',
+                '+237 6 89 18 94 84',
                 'contact@djokhouse.cm',
                 'Douala, Cameroun',
                 'DjoKhouse SCI est votre partenaire de confiance au Cameroun pour l\'acquisition, la sécurisation foncière, les études topographiques et l\'urbanisme.',
-                'https://facebook.com',
-                'https://linkedin.com',
+                'https://www.facebook.com/profile.php?id=61596934201821&mibextid=rS40aB7S9Ucbxw6v',
+                'https://www.instagram.com/djokhousesarl?cnvx=MW5sOHAzMmZpY2k0eQ==',
+                'https://www.linkedin.com/in/djokhouse-sarl-059209452?utm_source=share_via&utm_content=profile&utm_medium=member_android',
+                '+237 6 89 18 94 84',
                 ''
             ]);
         }
