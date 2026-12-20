@@ -26,7 +26,7 @@ if (isset($_POST['action']) && $_POST['action'] === 'login') {
         header("Location: index.php?page=admin");
         exit;
     } else {
-        $authError = "Identifiants incorrects. Par défaut : admin / admin123";
+        $authError = "Identifiants incorrects. Veuillez vérifier votre nom d'utilisateur et mot de passe.";
     }
 }
 
@@ -512,7 +512,7 @@ if ($isLoggedIn) {
                                     <td><span class="tag tag-blue"><?= htmlspecialchars($p['type']) ?></span></td>
                                     <td>
                                         <div class="actions-btns">
-                                            <button class="btn-sm btn-edit" onclick='editProperty(<?= json_encode($p) ?>)'><i class="fa fa-pencil"></i></button>
+                                            <button class="btn-sm btn-edit" onclick='editProperty(<?= htmlspecialchars(json_encode($p, JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_TAG | JSON_HEX_AMP), ENT_QUOTES, "UTF-8") ?>)'><i class="fa fa-pencil"></i></button>
                                             <form method="POST" onsubmit="return confirm('Confirmer la suppression de ce bien ?');" style="display:inline;">
                                                 <input type="hidden" name="action" value="delete_property">
                                                 <input type="hidden" name="id" value="<?= $p['id'] ?>">
@@ -677,7 +677,7 @@ if ($isLoggedIn) {
                                     <td><strong><?= htmlspecialchars($s['title']) ?></strong></td>
                                     <td style="max-width:400px;"><?= htmlspecialchars($s['summary']) ?></td>
                                     <td>
-                                        <button class="btn-sm btn-edit" onclick='editService(<?= json_encode($s) ?>)'><i class="fa fa-pencil"></i> Modifier</button>
+                                        <button class="btn-sm btn-edit" onclick='editService(<?= htmlspecialchars(json_encode($s, JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_TAG | JSON_HEX_AMP), ENT_QUOTES, "UTF-8") ?>)'><i class="fa fa-pencil"></i> Modifier</button>
                                     </td>
                                 </tr>
                             <?php endforeach; ?>
