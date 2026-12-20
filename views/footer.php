@@ -200,16 +200,26 @@ $aboutDisplay = $isEn ? __('sec_about_text') : ($site_settings['about_summary'] 
                         // 3. Recharger le contenu via l'AJAX interne du site
                         //    Le site utilise $.fn.load() pour les liens .ajax
                         //    On déclenche le rechargement de la page courante sans changer l'URL
-                        var currentHref = window.location.href;
-                        // Injecter ?lang= dans l'URL puis déclencher la navigation AJAX
-                        var sep = currentHref.indexOf('?') !== -1 ? '&' : '?';
-                        // On utilise location.replace pour éviter d'ajouter dans l'historique
-                        window.location.replace(currentHref + sep + 'lang=' + lang);
+                        var nextUrl;
+                        try {
+                            var urlObj = new URL(window.location.href);
+                            urlObj.searchParams.set('lang', lang);
+                            nextUrl = urlObj.toString();
+                        } catch (err) {
+                            var cleanHref = window.location.href.replace(/([?&])lang=[^&]*(&|$)/, function (_, p1, p2) {
+                                return p2 ? p1 : '';
+                            }).replace(/[?&]$/, '');
+                            var sep = cleanHref.indexOf('?') !== -1 ? '&' : '?';
+                            nextUrl = cleanHref + sep + 'lang=' + lang;
+                        }
+                        window.location.replace(nextUrl);
                     })
                     .catch(function () {
-                        // Fallback : navigation classique
-                        var sep = window.location.href.indexOf('?') !== -1 ? '&' : '?';
-                        window.location.href = window.location.href + sep + 'lang=' + lang;
+                        var fallbackUrl = window.location.href.replace(/([?&])lang=[^&]*(&|$)/, function (_, p1, p2) {
+                            return p2 ? p1 : '';
+                        }).replace(/[?&]$/, '');
+                        var sep = fallbackUrl.indexOf('?') !== -1 ? '&' : '?';
+                        window.location.href = fallbackUrl + sep + 'lang=' + lang;
                     });
             }
 

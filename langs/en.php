@@ -51,6 +51,7 @@ return [
     'sec_about_p1' => 'Providing premium services to secure land ownership for every citizen.',
     'sec_about_p2' => 'Building a multidisciplinary team of elite land surveyors, topographers, and legal advisers.',
     'sec_about_p3' => 'Guaranteeing transparent transactions with certified, authentic land titles.',
+    'sec_about_p4' => 'Through this organization, we are equipped to handle both targeted assignments and end-to-end support across all your land, surveying, and real estate projects.',
 
     'sec_projects_title' => 'Our Latest <strong>Projects</strong>',
     'sec_projects_subtitle' => 'A selection of our recent real estate and land opportunities',

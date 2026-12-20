@@ -51,6 +51,7 @@ return [
     'sec_about_p1' => 'Proposer un service d’excellence pour sécuriser l’accès à la propriété foncière à chaque citoyen.',
     'sec_about_p2' => 'Former une équipe pluridisciplinaire d’experts géomètres, topographes et juristes fonciers de premier plan.',
     'sec_about_p3' => 'Garantir des transactions transparentes avec titres fonciers authentiques et contrôlés.',
+    'sec_about_p4' => 'Grâce à cette organisation, nous sommes en mesure d’intervenir ponctuellement ou globalement sur l’ensemble de vos projets fonciers, topographiques et immobiliers.',
     
     'sec_projects_title' => 'Nos derniers <strong>Projets</strong>',
     'sec_projects_subtitle' => 'Quelques-unes de nos réalisations et terrains disponibles',
