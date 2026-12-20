@@ -406,7 +406,7 @@ if ($isLoggedIn) {
             </div>
             <div class="form-group">
                 <label><?= __("admin_password") ?></label>
-                <input type="password" name="password" class="form-control" value="admin123" required>
+                <input type="password" name="password" class="form-control" placeholder="••••••••" required>
             </div>
             <button type="submit" class="btn-submit"><i class="fa fa-lock"></i> <?= __("admin_login_btn") ?></button>
         </form>
