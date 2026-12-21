@@ -44,8 +44,9 @@ Source : [correction/mae saisie.pdf](correction/mae%20saisie.pdf) & [correction/
 
 ## 7. Constats du test local (visuel & UX à corriger)
 > Testé sur `php -S 127.0.0.1:8765 router.php` : 15 routes HTTP 200, 37 assets locaux HTTP 200 (0 erreur 404).
-- [ ] **Barre infos sur `views/projetdetail.php` (`.parallax-header`)** : les balises `<strong>` (Localisation, Superficie) sont en texte foncé sur fond `#35353A` → passer `.parallax-header strong` en `#ffffff` (ou passer la barre en thème clair).
-- [ ] **Colonne fixe droite (`css/light.css` — `.fixed-column-wrap_bg`)** : les overrides `background: #ffffff !important` recouvrent partiellement l'image de fond sur les pages à colonne fixe (`projetdetail`, `conseils`, `faq`, `about`, services) → corriger `.fixed-column-wrap_bg` / `.fixed-column-wrap_title h2` pour garder l'image visible et le titre lisible.
-- [ ] **Chiffre décoratif `.section-number` coupé (`U2.` au lieu de `02.`)** : `.section-number span:before` dans `css/style.css` masque la moitié supérieure du `0` → neutraliser ce pseudo-élément dans `css/light.css` pour afficher `01.`, `02.`, etc. proprement.
-- [ ] **Préloader trop long (`js/scripts.js` — `firstLoad()`)** : l'animation enchaînée dure ~3,1s (`0.9s + 1.0s + 1.2s`) sur écran blanc avant d'afficher la page → raccourcir fortement (ou masquer dès le `DOMContentLoaded`).
+- [x] **Barre infos sur `views/projetdetail.php` (`.parallax-header`)** : `.parallax-header strong, span, a` passés en `#ffffff` dans `css/light.css`.
+- [x] **Colonne fixe droite (`css/light.css` — `.fixed-column-wrap_bg`)** : suppression du masque blanc `.fixed-column-wrap_bg:before` et titre `.fixed-column-wrap_title h2` remis en `#ffffff`.
+- [x] **Chiffre décoratif `.section-number` coupé (`U2.` au lieu de `02.`)** : `.section-number span:before` neutralisé dans `css/light.css`.
+- [x] **Préloader trop long (`js/scripts.js` — `firstLoad()`)** : animation réduite de ~3,1s à ~0,7s.
+- [x] **Coordonnées officielles** : email mis à jour vers `djokhousesarl@gmail.com` et téléphone principal vers `+237 6 87 01 75 33` (code, BDD locale, `supabase_migration.sql`).
 - [ ] **Logo WhatsApp (`images/social/whatsapp.jpeg`)** : remplacer par une icône sans fond damier ni filigrane dès qu'un PNG/JPEG propre est fourni.
