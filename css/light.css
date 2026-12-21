@@ -198,6 +198,10 @@ p, .column-wrapper_text p, .section-title p, .footer-box p, .testi-item p {
     color: #9ca3af !important;
 }
 
+.sliding-menu a.back:before {
+    color: #111827 !important;
+}
+
 /* Sections, columns & panels */
 .column-wrap-container section,
 .column-wrap-container,
