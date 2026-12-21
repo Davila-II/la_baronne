@@ -382,6 +382,15 @@ if ($isLoggedIn) {
             color: #ffffff !important;
         }
         .djok-lang-switcher .lang-sep { color: #d1d5db; margin: 0 2px; font-size: 10px; }
+
+        @media (max-width: 768px) {
+            .admin-header { flex-wrap: wrap; gap: 12px; padding: 12px 16px; }
+            .admin-header .nav-actions { flex-wrap: wrap; gap: 8px; width: 100%; justify-content: space-between; }
+            .admin-card { padding: 16px; }
+            .admin-card-header { flex-direction: column; align-items: flex-start; gap: 12px; }
+            .grid-2 { grid-template-columns: 1fr; }
+            .modal-box { width: 95%; padding: 18px; }
+        }
     </style>
 </head>
 <body>

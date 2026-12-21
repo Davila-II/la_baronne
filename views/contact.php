@@ -21,6 +21,9 @@ if (empty($site_settings)) {
                                     </ul>
                                 </div>
                                 <div class="btn float-btn act-cf"><?= __('btn_write_us') ?></div>
+                                <a href="https://www.google.com/maps/search/?api=1&query=4.0105092,9.699614" target="_blank" rel="noopener" class="btn float-btn" style="margin-left:8px; background:#111827 !important; border-color:#111827 !important;">
+                                    <i class="fal fa-map-marker-alt"></i> Google Maps
+                                </a>
                             </div>
                         </div>
                         <!--map-view-wrap end -->						

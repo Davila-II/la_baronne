@@ -49,4 +49,6 @@ Source : [correction/mae saisie.pdf](correction/mae%20saisie.pdf) & [correction/
 - [x] **Chiffre décoratif `.section-number` coupé (`U2.` au lieu de `02.`)** : `.section-number span:before` neutralisé dans `css/light.css`.
 - [x] **Préloader trop long (`js/scripts.js` — `firstLoad()`)** : animation réduite de ~3,1s à ~0,7s.
 - [x] **Coordonnées officielles** : email mis à jour vers `djokhousesarl@gmail.com` et téléphone principal vers `+237 6 87 01 75 33` (code, BDD locale, `supabase_migration.sql`).
+- [x] **Carte interactive (`views/contact.php`, `js/scripts.js`, `css/light.css`)** : remplacement du marqueur manquant `images/marker.png` par un pin Leaflet SVG `#008751`, bascule sur OpenStreetMap (+ fallback Voyager), `invalidateSize()` après navigation AJAX, et bouton direct **Google Maps**.
+- [x] **Responsivité & parité PC/Mobile (`css/light.css`, `views/menu.php`, `views/footer.php`, `views/admin.php`)** : ajout des 4 icônes sociales + téléphone dans le menu mobile, correction du header mobile, du tiroir menu scrollable, des titres hero, des filtres portfolio, du formulaire contact scrollable, de l'admin sur mobile et du positionnement des boutons flottants.
 - [ ] **Logo WhatsApp (`images/social/whatsapp.jpeg`)** : remplacer par une icône sans fond damier ni filigrane dès qu'un PNG/JPEG propre est fourni.

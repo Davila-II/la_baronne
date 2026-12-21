@@ -112,7 +112,7 @@ $aboutDisplay = $isEn ? __('sec_about_text') : ($site_settings['about_summary'] 
         $quickWa = !empty($site_settings['whatsapp']) ? $site_settings['whatsapp'] : ($site_settings['phone2'] ?? '+237 6 89 18 94 84');
         $quickWaDigits = preg_replace('/[^0-9]/', '', $quickWa);
         ?>
-        <div style="position:fixed; right:20px; bottom:20px; z-index:9999; display:flex; flex-direction:column; gap:10px; align-items:flex-end;">
+        <div class="djok-floating-actions" style="position:fixed; right:20px; bottom:20px; z-index:9999; display:flex; flex-direction:column; gap:10px; align-items:flex-end;">
             <?php if (!empty($quickWaDigits)): ?>
                 <a href="https://wa.me/<?= $quickWaDigits ?>" target="_blank" rel="noopener"
                    title="<?= $isEn ? 'Chat on WhatsApp' : 'Discuter sur WhatsApp' ?>"

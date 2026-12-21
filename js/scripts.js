@@ -1163,21 +1163,49 @@ function initPelzari() {
         }
     });
     //  Map------------------
-    if ($("#map-single").length > 0) {
-        var latlog = $('#map-single').data('latlog'),
-            popupTextit = $('#map-single').data('popuptext'),
-            map = L.map('map-single', {
-                scrollWheelZoom: false
-            }).setView(latlog, 11);
-        L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png').addTo(map);
-        var greenIcon = L.icon({
-            iconUrl: 'images/marker.png',
-            iconSize: [40, 40],
-            popupAnchor: [0, -26]
-        });
-        L.marker(latlog, {
-            icon: greenIcon
-        }).addTo(map).bindPopup(popupTextit);
+    if ($("#map-single").length > 0 && typeof L !== "undefined") {
+        var mapEl = document.getElementById("map-single");
+        if (mapEl && !mapEl._leaflet_id) {
+            var latlog = $('#map-single').data('latlog') || [4.0105092, 9.699614],
+                popupTextit = $('#map-single').data('popuptext') || 'DjoKhouse SARL, Douala, Cameroun.',
+                map = L.map('map-single', {
+                    scrollWheelZoom: false
+                }).setView(latlog, 13);
+
+            var osmLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                maxZoom: 19,
+                attribution: '&copy; OpenStreetMap'
+            }).addTo(map);
+
+            osmLayer.on('tileerror', function () {
+                if (!map._fallbackAdded) {
+                    map._fallbackAdded = true;
+                    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+                        maxZoom: 19
+                    }).addTo(map);
+                }
+            });
+
+            var djokMarker = L.divIcon({
+                className: 'djok-map-pin',
+                html: '<div style="width:28px;height:28px;background:#008751;border:3px solid #fff;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 4px 12px rgba(0,0,0,0.35);"></div>',
+                iconSize: [28, 28],
+                iconAnchor: [14, 28],
+                popupAnchor: [0, -28]
+            });
+
+            L.marker(latlog, {
+                icon: djokMarker
+            }).addTo(map).bindPopup(popupTextit).openPopup();
+
+            setTimeout(function () { map.invalidateSize(); }, 250);
+            setTimeout(function () { map.invalidateSize(); }, 800);
+            $(window).on('resize.djokmap', function () {
+                if (document.getElementById('map-single')) {
+                    map.invalidateSize();
+                }
+            });
+        }
     }
      //   Video------------------	
     if ($(".video-holder-wrap").length > 0) {
