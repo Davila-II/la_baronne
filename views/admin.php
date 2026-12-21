@@ -200,6 +200,63 @@ if ($isLoggedIn && $_SERVER['REQUEST_METHOD'] === 'POST') {
         $actionSuccess = "Demande supprimée.";
     }
 
+    // Upload or register PDF document
+    if ($action === 'save_document') {
+        $title       = trim($_POST['doc_title'] ?? '');
+        $category    = trim($_POST['doc_category'] ?? '');
+        $description = trim($_POST['doc_description'] ?? '');
+        $fileUrl     = trim($_POST['doc_external_url'] ?? '');
+        $fileSize    = '';
+
+        if (!empty($_FILES['pdf_file']['name']) && $_FILES['pdf_file']['error'] === UPLOAD_ERR_OK) {
+            $ext = strtolower(pathinfo($_FILES['pdf_file']['name'], PATHINFO_EXTENSION));
+            if ($ext !== 'pdf') {
+                $actionError = "Seuls les fichiers PDF (.pdf) sont autorisés.";
+            } else {
+                try {
+                    $fileUrl = SupabaseStorage::upload($_FILES['pdf_file'], 'documents');
+                    $bytes = (int)($_FILES['pdf_file']['size'] ?? 0);
+                    if ($bytes > 0) {
+                        $fileSize = $bytes >= 1048576
+                            ? number_format($bytes / 1048576, 1, ',', ' ') . ' Mo'
+                            : max(1, round($bytes / 1024)) . ' Ko';
+                    }
+                } catch (Throwable $e) {
+                    $actionError = "Erreur d'upload PDF : " . $e->getMessage();
+                }
+            }
+        }
+
+        if (empty($actionError)) {
+            if ($title === '' || $category === '' || $fileUrl === '') {
+                $actionError = "Veuillez renseigner le titre, la catégorie et sélectionner un fichier PDF (ou saisir une URL).";
+            } else {
+                Database::insert('documents', [
+                    'title'       => $title,
+                    'category'    => $category,
+                    'description' => $description,
+                    'file_url'    => $fileUrl,
+                    'file_size'   => $fileSize,
+                ]);
+                $actionSuccess = "Document PDF ajouté dans la catégorie « $category » !";
+            }
+        }
+    }
+
+    if ($action === 'delete_document') {
+        $id = (int)$_POST['id'];
+        $doc = Database::fetchOne("SELECT * FROM documents WHERE id = ?", [$id]);
+        if ($doc) {
+            if (!empty($doc['file_url']) && strpos($doc['file_url'], 'http') !== 0) {
+                SupabaseStorage::delete($doc['file_url']);
+            } elseif (!empty($doc['file_url']) && strpos($doc['file_url'], 'djokhouse-media') !== false) {
+                SupabaseStorage::delete($doc['file_url']);
+            }
+            Database::delete('documents', 'id = ?', [$id]);
+        }
+        $actionSuccess = "Document supprimé.";
+    }
+
     // Update Site Settings
     if ($action === 'save_settings') {
         $site_name     = trim($_POST['site_name'] ?? 'DjoKhouse SARL');
@@ -250,6 +307,12 @@ if ($isLoggedIn) {
     $messages     = Database::fetchAll("SELECT * FROM messages ORDER BY id DESC");
     $reservations = Database::fetchAll("SELECT * FROM reservations ORDER BY id DESC");
     $newsletters  = Database::fetchAll("SELECT * FROM newsletter ORDER BY id DESC");
+    $documents    = [];
+    try {
+        $documents = Database::fetchAll("SELECT * FROM documents ORDER BY category ASC, id DESC");
+    } catch (Throwable $e) {
+        $documents = [];
+    }
 
     $unreadCount     = Database::query("SELECT COUNT(*) FROM messages WHERE is_read = 0")->fetchColumn();
     $pendingResCount = Database::query("SELECT COUNT(*) FROM reservations WHERE status = 'En attente'")->fetchColumn();
@@ -484,6 +547,7 @@ if ($isLoggedIn) {
             <button class="tab-btn" onclick="switchTab('messages')"><i class="fa fa-envelope"></i> <?= __("admin_tab_messages") ?> <?php if ($unreadCount > 0): ?><span class="badge"><?= $unreadCount ?></span><?php endif; ?></button>
             <button class="tab-btn" onclick="switchTab('reservations')"><i class="fa fa-file-invoice"></i> <?= __("admin_tab_reservations") ?> <?php if ($pendingResCount > 0): ?><span class="badge"><?= $pendingResCount ?></span><?php endif; ?></button>
             <button class="tab-btn" onclick="switchTab('services')"><i class="fa fa-briefcase"></i> <?= __("admin_tab_services") ?></button>
+            <button class="tab-btn" onclick="switchTab('documents')"><i class="fa fa-file-pdf"></i> Documentation (<?= count($documents) ?>)</button>
             <button class="tab-btn" onclick="switchTab('newsletter')"><i class="fa fa-users"></i> <?= __("admin_tab_news") ?> (<?= count($newsletters) ?>)</button>
             <button class="tab-btn" onclick="switchTab('settings')"><i class="fa fa-cog"></i> <?= __("admin_tab_settings") ?></button>
         </div>
@@ -696,7 +760,99 @@ if ($isLoggedIn) {
             </div>
         </div>
 
-        <!-- TAB 5: NEWSLETTER -->
+        <!-- TAB 5: DOCUMENTATION PDF -->
+        <div id="tab-documents" class="tab-content">
+            <div class="admin-card">
+                <div class="admin-card-header">
+                    <h2>Ajouter un document PDF (Documentation)</h2>
+                </div>
+                <form method="POST" enctype="multipart/form-data">
+                    <input type="hidden" name="action" value="save_document">
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label>Titre du document *</label>
+                            <input type="text" name="doc_title" class="form-control" placeholder="Ex: Guide des procédures foncières" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Catégorie *</label>
+                            <input type="text" name="doc_category" list="docCategoriesList" class="form-control" placeholder="Ex: Procédures foncières" required>
+                            <datalist id="docCategoriesList">
+                                <option value="Procédures foncières">
+                                <option value="Urbanisme & Lotissement">
+                                <option value="Topographie & Bornage">
+                                <option value="Modèles & Formulaires">
+                                <option value="Textes réglementaires">
+                            </datalist>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Description (courte présentation)</label>
+                        <textarea name="doc_description" class="form-control" rows="2" placeholder="Résumé du contenu du document..."></textarea>
+                    </div>
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label>Fichier PDF (.pdf) *</label>
+                            <input type="file" name="pdf_file" accept=".pdf,application/pdf" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label>Ou URL externe d'un PDF (optionnel)</label>
+                            <input type="url" name="doc_external_url" class="form-control" placeholder="https://...">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-add"><i class="fa fa-upload"></i> Publier le PDF</button>
+                </form>
+            </div>
+
+            <div class="admin-card">
+                <div class="admin-card-header">
+                    <h2>Documents publiés par catégorie (<?= count($documents) ?>)</h2>
+                </div>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Catégorie</th>
+                                <th>Titre</th>
+                                <th>Taille</th>
+                                <th>Fichier</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php if (empty($documents)): ?>
+                                <tr><td colspan="5" style="text-align:center; color:#9ca3af;">Aucun document PDF publié pour le moment.</td></tr>
+                            <?php endif; ?>
+                            <?php foreach ($documents as $doc): ?>
+                                <tr>
+                                    <td><span style="background:rgba(0,135,81,0.1); color:#008751; padding:3px 10px; border-radius:999px; font-size:12px; font-weight:700;"><?= htmlspecialchars($doc['category']) ?></span></td>
+                                    <td>
+                                        <strong><?= htmlspecialchars($doc['title']) ?></strong>
+                                        <?php if (!empty($doc['description'])): ?>
+                                            <div style="font-size:12px; color:#6b7280; margin-top:2px;"><?= htmlspecialchars($doc['description']) ?></div>
+                                        <?php endif; ?>
+                                    </td>
+                                    <td><?= !empty($doc['file_size']) ? htmlspecialchars($doc['file_size']) : '—' ?></td>
+                                    <td>
+                                        <a href="<?= htmlspecialchars($doc['file_url']) ?>" target="_blank" rel="noopener" style="color:#008751; font-weight:600; text-decoration:none;">
+                                            <i class="fa fa-file-pdf"></i> Ouvrir
+                                        </a>
+                                    </td>
+                                    <td>
+                                        <form method="POST" style="display:inline;" onsubmit="return confirm('Supprimer ce document ?');">
+                                            <input type="hidden" name="action" value="delete_document">
+                                            <input type="hidden" name="id" value="<?= (int)$doc['id'] ?>">
+                                            <button type="submit" class="btn-sm btn-del"><i class="fa fa-trash"></i></button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            <?php endforeach; ?>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 6: NEWSLETTER -->
         <div id="tab-newsletter" class="tab-content">
             <div class="admin-card">
                 <div class="admin-card-header">

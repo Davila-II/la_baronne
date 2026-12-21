@@ -187,6 +187,16 @@ class Database {
                 email TEXT UNIQUE NOT NULL,
                 created_at DATETIME DEFAULT CURRENT_TIMESTAMP
             );
+
+            CREATE TABLE IF NOT EXISTS documents (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                title TEXT NOT NULL,
+                category TEXT NOT NULL,
+                description TEXT,
+                file_url TEXT NOT NULL,
+                file_size TEXT,
+                created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+            );
         ");
 
         self::ensureColumn($db, 'site_settings', 'instagram', 'TEXT');

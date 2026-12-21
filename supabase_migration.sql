@@ -29,3 +29,14 @@ WHERE id = 1;
 UPDATE testimonials
 SET content = REPLACE(content, 'SCI', 'SARL')
 WHERE content LIKE '%SCI%';
+
+-- 5. Table Documentation (fichiers PDF classés par catégories)
+CREATE TABLE IF NOT EXISTS documents (
+    id BIGSERIAL PRIMARY KEY,
+    title TEXT NOT NULL,
+    category TEXT NOT NULL,
+    description TEXT,
+    file_url TEXT NOT NULL,
+    file_size TEXT,
+    created_at TIMESTAMPTZ DEFAULT NOW()
+);

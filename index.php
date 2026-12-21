@@ -114,6 +114,15 @@
             break;
         }
 
+        case 'documentation': {
+            $page_title = "Documentation — " . ($site_settings['site_name'] ?? 'DjoKhouse SARL');
+            include("views/header.php");
+            include("views/menu.php");
+            include("views/documentation.php");
+            include("views/footer.php");
+            break;
+        }
+
         case 'urbanisme': {
             $page_title = "Urbanisme & Aménagement";
             include("views/header.php");
