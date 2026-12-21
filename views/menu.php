@@ -9,29 +9,41 @@
 
                             <div class="nav-container fl-wrap">
                                 <!-- nav -->
+                                <?php
+                                global $ctrl;
+                                $curCtrl = strtolower(trim($ctrl ?? 'home'));
+                                $isHome      = in_array($curCtrl, ['home', 'accueil', ''], true);
+                                $isAbout     = ($curCtrl === 'about');
+                                $isPortfolio = in_array($curCtrl, ['portfolio', 'projetdetail'], true);
+                                $isServices  = in_array($curCtrl, ['service', 'urbanisme', 'topographie', 'bornage', 'prestation'], true);
+                                $isConseils  = ($curCtrl === 'conseils');
+                                $isDoc       = ($curCtrl === 'documentation');
+                                $isFaq       = ($curCtrl === 'faq');
+                                $isContact   = ($curCtrl === 'contact');
+                                ?>
                                 <nav class="nav-inner" id="menu">
                                     <ul>
                                         <li>
-                                            <a href="home" class="act-link"><?= __('nav_home') ?></a>
+                                            <a href="home" class="ajax<?= $isHome ? ' act-link' : '' ?>"><?= __('nav_home') ?></a>
                                         </li>
-                                        <li><a href="about" class="ajax"><?= __('nav_about') ?></a></li>
-                                        <li><a href="portfolio" class="ajax"><?= __('nav_portfolio') ?></a></li>
+                                        <li><a href="about" class="ajax<?= $isAbout ? ' act-link' : '' ?>"><?= __('nav_about') ?></a></li>
+                                        <li><a href="portfolio" class="ajax<?= $isPortfolio ? ' act-link' : '' ?>"><?= __('nav_portfolio') ?></a></li>
                                         <li>
-                                            <a href="#"><?= __('nav_services') ?></a>
+                                            <a href="#"<?= $isServices ? ' class="act-link"' : '' ?>><?= __('nav_services') ?></a>
                                             <!--level 2 -->
                                             <ul>
-                                                <li><a href="conseils" class="ajax"><?= __('nav_conseils') ?></a></li>
-                                                <li><a href="urbanisme" class="ajax"><?= __('nav_urbanisme') ?></a></li>
-                                                <li><a href="topographie" class="ajax"><?= __('nav_topographie') ?></a></li>
-                                                <li><a href="bornage" class="ajax"><?= __('nav_bornage') ?></a></li>
-                                                <li><a href="prestation" class="ajax"><?= __('nav_prestation') ?></a></li>
+                                                <li><a href="service" class="ajax<?= $curCtrl === 'service' ? ' act-link' : '' ?>"><?= __('nav_services') ?></a></li>
+                                                <li><a href="urbanisme" class="ajax<?= $curCtrl === 'urbanisme' ? ' act-link' : '' ?>"><?= __('nav_urbanisme') ?></a></li>
+                                                <li><a href="topographie" class="ajax<?= $curCtrl === 'topographie' ? ' act-link' : '' ?>"><?= __('nav_topographie') ?></a></li>
+                                                <li><a href="bornage" class="ajax<?= $curCtrl === 'bornage' ? ' act-link' : '' ?>"><?= __('nav_bornage') ?></a></li>
+                                                <li><a href="prestation" class="ajax<?= $curCtrl === 'prestation' ? ' act-link' : '' ?>"><?= __('nav_prestation') ?></a></li>
                                             </ul>
                                             <!--level 2 end -->
                                         </li>
-                                        <li><a href="conseils" class="ajax"><?= __('nav_conseils') ?></a></li>
-                                        <li><a href="documentation" class="ajax"><?= __('nav_documentation') ?></a></li>
-                                        <li><a href="faq" class="ajax"><?= __('nav_faq') ?></a></li>
-                                        <li><a href="contact" class="ajax"><?= __('nav_contact') ?></a></li>
+                                        <li><a href="conseils" class="ajax<?= $isConseils ? ' act-link' : '' ?>"><?= __('nav_conseils') ?></a></li>
+                                        <li><a href="documentation" class="ajax<?= $isDoc ? ' act-link' : '' ?>"><?= __('nav_documentation') ?></a></li>
+                                        <li><a href="faq" class="ajax<?= $isFaq ? ' act-link' : '' ?>"><?= __('nav_faq') ?></a></li>
+                                        <li><a href="contact" class="ajax<?= $isContact ? ' act-link' : '' ?>"><?= __('nav_contact') ?></a></li>
                                     </ul>
                                 </nav>
                                 <!-- nav end-->

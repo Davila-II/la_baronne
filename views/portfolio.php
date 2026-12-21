@@ -108,26 +108,3 @@ function translatePropType($type) {
                         <div class="fwc-dec fwc-dec_top fcw_mob-hidden"></div>
                     </div>
                     <!-- content end -->
-                </div>
-                <!-- content-holder end -->
-                <!-- share-wrapper-->
-                <div class="share-wrapper">
-                    <div class="close-share-btn"><i class="fal fa-times"></i></div>
-                    <div class="share-container fl-wrap isShare"></div>
-                </div>
-                <!-- share-wrapper end -->
-            </div>
-            <!-- wrapper end -->
-            <!-- cursor-->
-            <div class="element">
-                <div class="element-item"></div>
-            </div>
-            <!-- cursor end-->
-        </div>
-        <!-- Main end -->
-        <!--=============== scripts ===============-->
-        <script src="js/jquery.min.js"></script>
-        <script src="js/plugins.js"></script>
-        <script src="js/scripts.js"></script>
-    </body>
-</html>

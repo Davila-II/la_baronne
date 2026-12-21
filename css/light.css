@@ -225,6 +225,11 @@ p, .column-wrapper_text p, .section-title p, .footer-box p, .testi-item p {
     display: none !important;
 }
 
+.body-color-bg .hor-folio-filter_title,
+.body-color-bg .counter-clone {
+    display: none !important;
+}
+
 .section-separator:before {
     background: #e5e7eb !important;
 }
