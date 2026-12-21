@@ -46,7 +46,7 @@ $faqs = $isEn ? [
 ];
 ?>
 <style>
-.djok-faq-list { margin-top: 24px; display: flex; flex-direction: column; gap: 14px; text-align: left; }
+.djok-faq-list { clear: both; width: 100%; margin-top: 24px; display: flex; flex-direction: column; gap: 14px; text-align: left; }
 .djok-faq-item {
     border: 1px solid #e5e7eb;
     border-radius: 10px;

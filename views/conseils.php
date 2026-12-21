@@ -153,6 +153,8 @@ $articles = [
     max-width: 680px;
 }
 .djok-conseil-list {
+    clear: both;
+    width: 100%;
     display: flex;
     flex-direction: column;
     gap: 18px;

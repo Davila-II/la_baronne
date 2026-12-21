@@ -18,6 +18,8 @@ foreach ($documents as $doc) {
 ?>
 <style>
 .djok-doc-filters {
+    clear: both;
+    width: 100%;
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
@@ -44,6 +46,8 @@ foreach ($documents as $doc) {
     border-color: #008751;
 }
 .djok-doc-grid {
+    clear: both;
+    width: 100%;
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
     gap: 18px;
