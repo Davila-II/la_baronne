@@ -5,7 +5,7 @@ if (empty($site_settings)) {
 }
 $isEn = i18n::isEn();
 $serviceLabel = $serviceLabel ?? ($isEn ? 'our dedicated team' : 'notre service dédié');
-$phoneRaw = $site_settings['phone'] ?? '(+237) 696 052 390';
+$phoneRaw = $site_settings['phone'] ?? '+237 6 87 01 75 33';
 $waRaw = !empty($site_settings['whatsapp']) ? $site_settings['whatsapp'] : ($site_settings['phone2'] ?? $phoneRaw);
 $waDigits = preg_replace('/[^0-9]/', '', $waRaw);
 $steps = $isEn ? [

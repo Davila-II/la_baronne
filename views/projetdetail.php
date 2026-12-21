@@ -107,7 +107,7 @@ if ($isEn) {
                                             $refDisplay = !empty($project['reference']) ? $project['reference'] : sprintf('DJK-%03d', (int)$project['id']);
                                             $negoDisplay = !empty($project['negotiation_terms']) ? $project['negotiation_terms'] : ($isEn ? 'Terms & negotiation available upon request' : 'Modalités de paiement et négociation à convenir avec l’équipe');
                                             $landDisplay = !empty($project['land_info']) ? $project['land_info'] : ($isEn ? 'Land status verified by our technical & legal team' : 'Situation foncière vérifiée par notre bureau d’étude');
-                                            $mgrDisplay = !empty($project['manager_contact']) ? $project['manager_contact'] : ($site_settings['phone'] ?? '(+237) 696 052 390');
+                                            $mgrDisplay = !empty($project['manager_contact']) ? $project['manager_contact'] : ($site_settings['phone'] ?? '+237 6 87 01 75 33');
                                             ?>
                                             <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px; background:#f9fafb; border:1px solid #e5e7eb; border-radius:8px; padding:18px; margin:20px 0; text-align:left;">
                                                 <div>

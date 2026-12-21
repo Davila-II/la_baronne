@@ -855,7 +855,7 @@ if ($isLoggedIn) {
                     </div>
                     <div class="form-group">
                         <label>Contact du responsable</label>
-                        <input type="text" name="manager_contact" id="propManagerContact" class="form-control" placeholder="ex: (+237) 696 052 390">
+                        <input type="text" name="manager_contact" id="propManagerContact" class="form-control" placeholder="ex: +237 6 87 01 75 33">
                     </div>
                 </div>
 

@@ -218,9 +218,9 @@ class Database {
             $stmt->execute([
                 'DjoKhouse SARL',
                 'Un Camerounais, un terrain',
-                '(+237) 696 052 390',
+                '+237 6 87 01 75 33',
                 '+237 6 89 18 94 84',
-                'contact@djokhouse.cm',
+                'djokhousesarl@gmail.com',
                 'Douala, Cameroun',
                 'DjoKhouse SARL est votre partenaire de confiance au Cameroun pour l\'acquisition, la sécurisation foncière, les études topographiques et l\'urbanisme.',
                 'https://www.facebook.com/profile.php?id=61596934201821&mibextid=rS40aB7S9Ucbxw6v',
