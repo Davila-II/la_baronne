@@ -1,7 +1,0 @@
-{
-  "name": "djokhouse",
-  "private": true,
-  "engines": {
-    "node": "20.x"
-  }
-}
