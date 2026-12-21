@@ -60,7 +60,7 @@ $aboutDisplay = $isEn ? __('sec_about_text') : ($site_settings['about_summary'] 
                             <!-- subbfooter -->
                             <div class="subbfooter fl-wrap">
                                 <div class="policy-box">
-                                    <span> &#169; <?= date('Y') ?> <?= htmlspecialchars($site_settings['site_name']) ?> &bull; <?= htmlspecialchars($sloganDisplay) ?><?php if (!empty($site_settings['rccm'])): ?> &bull; RCCM : <?= htmlspecialchars($site_settings['rccm']) ?><?php endif; ?>. <?= __('footer_rights') ?> &bull; <a href="index.php?page=admin" style="opacity:0.6; text-decoration:underline;"><?= __('footer_admin_link') ?></a></span>
+                                    <span> &#169; <?= date('Y') ?> <?= htmlspecialchars($site_settings['site_name']) ?> &bull; <?= htmlspecialchars($sloganDisplay) ?><?php if (!empty($site_settings['rccm'])): ?> &bull; RCCM : <?= htmlspecialchars($site_settings['rccm']) ?><?php endif; ?>. <?= __('footer_rights') ?></span>
                                 </div>
                                 <div class="footer-solcial">
                                     <?php

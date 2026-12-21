@@ -622,6 +622,45 @@ select {
     text-decoration: none;
 }
 
+.djok-floating-actions a:hover {
+    opacity: 0.95;
+}
+
+/* Footer logo size & proportion */
+.footer-logo {
+    height: auto !important;
+    margin-top: 0 !important;
+    margin-bottom: 16px !important;
+    float: none !important;
+    display: inline-block !important;
+}
+
+.footer-logo img {
+    height: 76px !important;
+    max-height: 76px !important;
+    width: auto !important;
+    float: none !important;
+    display: block !important;
+}
+
+/* Bottom scroll-nav & services-nav contrast on light background */
+.page-scroll-nav li a,
+.services-nav li a {
+    color: #4b5563 !important;
+}
+
+.page-scroll-nav li a:before,
+.services-nav li a:before {
+    background: rgba(17, 24, 39, 0.25) !important;
+}
+
+.page-scroll-nav li a.actscr-link,
+.services-nav li a.act_menu-link,
+.page-scroll-nav li a:hover,
+.services-nav li a:hover {
+    color: #008751 !important;
+}
+
 /* ====================================================
    Responsive Fixes (Tablet & Mobile Parity)
    ==================================================== */

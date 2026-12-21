@@ -14,6 +14,7 @@ return [
     'nav_portfolio' => 'Terrains & Projets',
     'nav_services' => 'Services',
     'nav_conseils' => 'Conseils Immobiliers',
+    'nav_documentation' => 'Documentation',
     'nav_faq' => 'FAQ',
     'nav_urbanisme' => 'Urbanisme & Lotissement',
     'nav_topographie' => 'Topographie',

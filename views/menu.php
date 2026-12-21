@@ -29,9 +29,9 @@
                                             <!--level 2 end -->
                                         </li>
                                         <li><a href="conseils" class="ajax"><?= __('nav_conseils') ?></a></li>
+                                        <li><a href="documentation" class="ajax"><?= __('nav_documentation') ?></a></li>
                                         <li><a href="faq" class="ajax"><?= __('nav_faq') ?></a></li>
                                         <li><a href="contact" class="ajax"><?= __('nav_contact') ?></a></li>
-                                        <li><a href="index.php?page=admin" style="color:#008751; font-weight:700;"><i class="fal fa-user-shield"></i> <?= __('nav_admin') ?></a></li>
                                     </ul>
                                 </nav>
                                 <!-- nav end-->
