@@ -77,23 +77,21 @@ $servicesList = [
                         <div class="sec-title_dec"></div>
                     </div>
 
-                    <div class="row" style="text-align:left;">
+                    <div style="clear:both; width:100%; display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:22px; text-align:left; margin-bottom:24px;">
                         <?php foreach ($servicesList as $srv): ?>
-                            <div class="col-md-6" style="margin-bottom:24px;">
-                                <div style="border:1px solid #e5e7eb; border-radius:10px; overflow:hidden; background:#fff; height:100%; display:flex; flex-direction:column;">
-                                    <div style="height:170px; overflow:hidden; position:relative;">
-                                        <img src="<?= htmlspecialchars($srv['image']) ?>" alt="<?= htmlspecialchars($srv['title']) ?>" style="width:100%; height:100%; object-fit:cover; display:block;">
-                                        <span style="position:absolute; top:12px; left:12px; background:#008751; color:#fff; font-weight:800; font-size:12px; padding:4px 9px; border-radius:4px;"><?= $srv['num'] ?>.</span>
-                                    </div>
-                                    <div style="padding:18px; flex:1; display:flex; flex-direction:column;">
-                                        <h3 style="font-size:18px; font-weight:700; margin:0 0 8px 0;">
-                                            <a href="<?= htmlspecialchars($srv['href']) ?>" class="ajax" style="color:#111827; text-decoration:none;"><?= htmlspecialchars($srv['title']) ?></a>
-                                        </h3>
-                                        <p style="font-size:14px; color:#4b5563; line-height:1.6; margin:0 0 14px 0; flex:1;"><?= htmlspecialchars($srv['desc']) ?></p>
-                                        <a href="<?= htmlspecialchars($srv['href']) ?>" class="ajax" style="color:#008751; font-weight:700; font-size:13.5px; text-decoration:none;">
-                                            <?= __('btn_details') ?> →
-                                        </a>
-                                    </div>
+                            <div style="border:1px solid #e5e7eb; border-radius:10px; overflow:hidden; background:#fff; display:flex; flex-direction:column;">
+                                <div style="height:170px; overflow:hidden; position:relative;">
+                                    <img src="<?= htmlspecialchars($srv['image']) ?>" alt="<?= htmlspecialchars($srv['title']) ?>" style="width:100%; height:100%; object-fit:cover; display:block;">
+                                    <span style="position:absolute; top:12px; left:12px; background:#008751; color:#fff; font-weight:800; font-size:12px; padding:4px 9px; border-radius:4px;"><?= $srv['num'] ?>.</span>
+                                </div>
+                                <div style="padding:18px; flex:1; display:flex; flex-direction:column;">
+                                    <h3 style="font-size:18px; font-weight:700; margin:0 0 8px 0;">
+                                        <a href="<?= htmlspecialchars($srv['href']) ?>" class="ajax" style="color:#111827; text-decoration:none;"><?= htmlspecialchars($srv['title']) ?></a>
+                                    </h3>
+                                    <p style="font-size:14px; color:#4b5563; line-height:1.6; margin:0 0 14px 0; flex:1;"><?= htmlspecialchars($srv['desc']) ?></p>
+                                    <a href="<?= htmlspecialchars($srv['href']) ?>" class="ajax" style="color:#008751; font-weight:700; font-size:13.5px; text-decoration:none;">
+                                        <?= __('btn_details') ?> →
+                                    </a>
                                 </div>
                             </div>
                         <?php endforeach; ?>

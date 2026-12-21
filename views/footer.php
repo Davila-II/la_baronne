@@ -7,6 +7,7 @@ $isEn = i18n::isEn();
 $sloganDisplay = $isEn ? __('slogan') : ($site_settings['slogan'] ?? 'Un Camerounais, un terrain');
 $aboutDisplay = $isEn ? __('sec_about_text') : ($site_settings['about_summary'] ?? 'DjoKhouse SARL — Un Camerounais, un terrain. Votre partenaire pour la sécurisation foncière, le bornage et l’urbanisme.');
 ?>
+<?php if (($GLOBALS['ctrl'] ?? '') !== 'portfolio'): ?>
   <!-- footer -->
                     <div class="height-emulator fl-wrap"></div>
                     <footer class="main-footer">
@@ -91,6 +92,7 @@ $aboutDisplay = $isEn ? __('sec_about_text') : ($site_settings['about_summary'] 
                         </div>
                     </footer>
                     <!-- footer end -->
+<?php endif; ?>
                 </div>
                 <!-- content-holder end -->
                 <!-- share-wrapper-->
