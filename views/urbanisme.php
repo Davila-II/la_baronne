@@ -53,8 +53,8 @@
                                                 
                                                 <div class="col-md-12">
                                                       <p><?= $isEn
-                                                          ? 'Call on DjoKhouse SCI for all urban planning and land development projects across Cameroon. We intervene in the following areas:'
-                                                          : 'Sollicitez les services de DjoKhouse SCI pour des projets relatifs à l’urbanisme. Nous sommes en mesure d’intervenir dans différents domaines :' ?></p>
+                                                          ? 'Call on DjoKhouse SARL for all urban planning and land development projects across Cameroon. We intervene in the following areas:'
+                                                          : 'Sollicitez les services de DjoKhouse SARL pour des projets relatifs à l’urbanisme. Nous sommes en mesure d’intervenir dans différents domaines :' ?></p>
                                                         <ul>
                                                             <?php if ($isEn): ?>
                                                                 <li style="text-align:left">Subdivision creation &amp; land parceling</li>

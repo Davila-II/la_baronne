@@ -36,7 +36,7 @@ Source : [correction/mae saisie.pdf](correction/mae%20saisie.pdf) & [correction/
 - [x] Créer `supabase_migration.sql` pour aligner le schéma PostgreSQL en production.
 
 ## 6. À valider / fournir par le client
-- [ ] Confirmer la dénomination juridique officielle (**SCI** vs **SARL** — les profils Instagram/LinkedIn portent la mention `SARL`) avant uniformisation globale.
+- [x] Uniformiser la dénomination juridique en **DjoKhouse SARL** dans tout le code actif, la base locale (`data/djokhouse.db`) et `supabase_migration.sql`.
 - [ ] Fournir le numéro **RCCM** officiel et les coordonnées exactes des responsables par service.
 - [ ] Fournir les photographies réelles et fiches complètes des réalisations (nature, localisation, état d'avancement), la vidéo officielle de présentation, l'équipe réelle et les chiffres exacts pour les statistiques.
 - [ ] Préciser le besoin : *"Au niveau de la documentation : classer certains titres par ordre topographique"*.

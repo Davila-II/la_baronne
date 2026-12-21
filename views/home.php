@@ -10,7 +10,7 @@
                                         <div class="swiper-slide"  >
                                             <div class="fs-slider-item fl-wrap">
                                                 <div class="fs-slider_align_title">
-                                                    <div class="hhw_header" style="display:none">Bienvenue sur le site de DjoKhouse SCI</div>
+                                                    <div class="hhw_header" style="display:none">Bienvenue sur le site de DjoKhouse SARL</div>
                                                     <h2><a href="#sec1" class="custom-scroll-link"><?= __("hero_slide1_title") ?></a></h2>
                                                     <div class="clearfix"></div>
                                                     <a href="#sec1" class="hero_btn custom-scroll-link"><?= __("btn_more") ?></a>
@@ -312,7 +312,7 @@
                                                     <div class="serv-text">
                                                         <h4><a href="urbanisme" class="ajax"><?= __('nav_urbanisme') ?></a></h4>
                                                         <?php if (i18n::isEn()): ?>
-                                                            <p>Call on DjoKhouse SCI for urban planning and land development projects across Cameroon:</p>
+                                                            <p>Call on DjoKhouse SARL for urban planning and land development projects across Cameroon:</p>
                                                             <ul>
                                                                 <li>Subdivision creation</li>
                                                                 <li>Urban &amp; rural land development</li>
@@ -321,7 +321,7 @@
                                                                 <li>Building &amp; development permit files</li>
                                                             </ul>
                                                         <?php else: ?>
-                                                            <p>Sollicitez les services de DjoKhouse SCI pour des projets relatifs à l’urbanisme. Nous sommes en mesure d’intervenir dans différents domaines :</p>
+                                                            <p>Sollicitez les services de DjoKhouse SARL pour des projets relatifs à l’urbanisme. Nous sommes en mesure d’intervenir dans différents domaines :</p>
                                                             <ul>
                                                                 <li>Création de lotissement</li>
                                                                 <li>Aménagement sur terrain rural / urbain</li>
@@ -343,7 +343,7 @@
                                                     <div class="serv-text">
                                                         <h4><a href="topographie" class="ajax"><?= __('nav_topographie') ?></a></h4>
                                                         <?php if (i18n::isEn()): ?>
-                                                            <p>Trust DjoKhouse SCI for all topographical and surveying work throughout Cameroon:</p>
+                                                            <p>Trust DjoKhouse SARL for all topographical and surveying work throughout Cameroon:</p>
                                                             <ul>
                                                                 <li>Civil engineering design (architectural &amp; topographical plans)</li>
                                                                 <li>Supervision and control of topographical &amp; BTP works</li>
@@ -352,7 +352,7 @@
                                                                 <li>Topographic surveys, leveling, stability control &amp; cross-sections</li>
                                                             </ul>
                                                         <?php else: ?>
-                                                            <p>Faites confiance à DjoKhouse SCI pour tous travaux de topographie sur toute l’étendue du territoire camerounais. Nous proposons nos services pour :</p>
+                                                            <p>Faites confiance à DjoKhouse SARL pour tous travaux de topographie sur toute l’étendue du territoire camerounais. Nous proposons nos services pour :</p>
                                                             <ul>
                                                                 <li>Conception et réalisation en génie civil (plans architecturaux, plans topographiques, etc.)</li>
                                                                 <li>Suivi et contrôles des travaux topographiques et bâtiments (BTP)</li>
@@ -405,7 +405,7 @@
                                                     <div class="serv-text">
                                                         <h4><a href="prestation" class="ajax"><?= __('nav_prestation') ?></a></h4>
                                                         <?php if (i18n::isEn()): ?>
-                                                            <p>With qualified professionals, DjoKhouse SCI serves individuals, companies, and public administrations:</p>
+                                                            <p>With qualified professionals, DjoKhouse SARL serves individuals, companies, and public administrations:</p>
                                                             <ul>
                                                                 <li>Construction &amp; Civil Works (BTP)</li>
                                                                 <li>Interior design and decoration</li>
@@ -413,7 +413,7 @@
                                                                 <li>Sourcing and coordination of vetted contractors</li>
                                                             </ul>
                                                         <?php else: ?>
-                                                            <p>Avec son équipe de professionnels qualifiés, DjoKhouse SCI répond favorablement aux demandes des particuliers, des entreprises et des administrations :</p>
+                                                            <p>Avec son équipe de professionnels qualifiés, DjoKhouse SARL répond favorablement aux demandes des particuliers, des entreprises et des administrations :</p>
                                                             <ul>
                                                                 <li>BTP</li>
                                                                 <li>Design et décoration d’intérieur</li>

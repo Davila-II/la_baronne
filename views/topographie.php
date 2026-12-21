@@ -49,8 +49,8 @@
                                             <div class="row">
                                                 <div class="col-md-12">
                                                     <p><?= $isEn
-                                                        ? 'Trust DjoKhouse SCI for all topographical and surveying work throughout Cameroon. We offer our services for:'
-                                                        : 'Faites confiance à DjoKhouse SCI pour tous travaux de topographie sur toute l’étendue du territoire camerounais. Nous proposons nos services pour :' ?></p>
+                                                        ? 'Trust DjoKhouse SARL for all topographical and surveying work throughout Cameroon. We offer our services for:'
+                                                        : 'Faites confiance à DjoKhouse SARL pour tous travaux de topographie sur toute l’étendue du territoire camerounais. Nous proposons nos services pour :' ?></p>
                                                     <ul>
                                                         <?php if ($isEn): ?>
                                                             <li style="text-align:left">Civil engineering design and execution (architectural plans, topographical plans, etc.)</li>

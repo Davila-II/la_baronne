@@ -49,8 +49,8 @@
                                             <div class="row">
                                                 <div class="col-md-12">
                                                     <p><?= $isEn
-                                                        ? 'With its team of qualified professionals, DjoKhouse SCI responds effectively to requests from individuals, businesses, and public administrations across several areas:'
-                                                        : 'Avec son équipe de professionnels qualifiés, DjoKhouse SCI répond favorablement aux demandes des particuliers, des entreprises et des administrations dans plusieurs domaines :' ?></p>
+                                                        ? 'With its team of qualified professionals, DjoKhouse SARL responds effectively to requests from individuals, businesses, and public administrations across several areas:'
+                                                        : 'Avec son équipe de professionnels qualifiés, DjoKhouse SARL répond favorablement aux demandes des particuliers, des entreprises et des administrations dans plusieurs domaines :' ?></p>
                                                     <ul>
                                                         <?php if ($isEn): ?>
                                                             <li style="text-align:left">Construction &amp; Civil Works (BTP)</li>

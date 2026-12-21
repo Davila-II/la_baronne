@@ -53,8 +53,8 @@
                                                 
                                                 <div class="col-md-12">
                                                       <p><?= $isEn
-                                                          ? 'Land demarcation is one of the core services offered by DjoKhouse SCI. Our experienced team handles amicable demarcation so you know the exact surface area and boundaries of your property while preventing neighborhood disputes. We intervene in particular:'
-                                                          : 'Le bornage de terrain fait partie des prestations proposées par le bureau d’étude DjoKhouse SCI. Sollicitez nos services pour un bornage à l’amiable afin de connaître exactement la surface et les limites de votre propriété tout en prévenant les litiges de voisinage. Nous intervenons notamment :' ?></p>
+                                                          ? 'Land demarcation is one of the core services offered by DjoKhouse SARL. Our experienced team handles amicable demarcation so you know the exact surface area and boundaries of your property while preventing neighborhood disputes. We intervene in particular:'
+                                                          : 'Le bornage de terrain fait partie des prestations proposées par le bureau d’étude DjoKhouse SARL. Sollicitez nos services pour un bornage à l’amiable afin de connaître exactement la surface et les limites de votre propriété tout en prévenant les litiges de voisinage. Nous intervenons notamment :' ?></p>
                                                         <ul>
                                                             <?php if ($isEn): ?>
                                                                 <li style="text-align:left">Before construction work, especially when the plot comes from a subdivision</li>
