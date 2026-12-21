@@ -15,7 +15,6 @@ body {
 /* Headings & Text hierarchy */
 h1, h2, h3, h4, h5, h6,
 .section-title h2,
-.fixed-column-wrap_title h2,
 .fs-slider_align_title h2,
 .fs-slider_align_title h2 a,
 .column-wrap-container section h2,
@@ -26,6 +25,11 @@ h1, h2, h3, h4, h5, h6,
 .fet_pr-carousel_title h2,
 .post-det h3 a {
     color: #111111 !important;
+}
+
+.fixed-column-wrap_title h2,
+.fixed-column-wrap_title h2 span {
+    color: #ffffff !important;
 }
 
 p, .column-wrapper_text p, .section-title p, .footer-box p, .testi-item p {
@@ -197,7 +201,6 @@ p, .column-wrapper_text p, .section-title p, .footer-box p, .testi-item p {
 .column-wrap-container,
 .scroll-fixed-column-content,
 .fixed-column-wrap,
-.fixed-column-wrap_bg,
 .dark-bg,
 .dark-bg-2,
 .body-color-bg,
@@ -209,10 +212,17 @@ p, .column-wrapper_text p, .section-title p, .footer-box p, .testi-item p {
     background: #ffffff !important;
 }
 
+.fixed-column-wrap_bg {
+    background: #1f2937 !important;
+}
+
 .fixed-column-wrap:before,
-.fixed-column-wrap_bg:before,
 .body-color-bg:before {
     background: #ffffff !important;
+}
+
+.fixed-column-wrap_bg:before {
+    display: none !important;
 }
 
 .section-separator:before {
@@ -459,6 +469,16 @@ select {
 
 .section-number strong {
     color: #008751 !important;
+}
+
+.section-number span:before {
+    display: none !important;
+}
+
+.parallax-header strong,
+.parallax-header span,
+.parallax-header a {
+    color: #ffffff !important;
 }
 
 .inline-facts-wrap h6 {
