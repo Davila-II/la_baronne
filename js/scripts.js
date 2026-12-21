@@ -5,18 +5,18 @@ function initPelzari() {
     function firstLoad() {
         var chdpt = $(".content-holder").data("pagetitle");
         $(".page-subtitle span").text(chdpt);
-        TweenMax.to($(".double-bounce2"), 0.9, {
+        TweenMax.to($(".double-bounce2"), 0.2, {
             force3D: true,
             right: "0",
-            delay: 0.1,
+            delay: 0.05,
             ease: Expo.easeInOut,
             onComplete: function () {
-                TweenMax.to($(".double-bounce1 , .double-bounce2"), 1.0, {
+                TweenMax.to($(".double-bounce1 , .double-bounce2"), 0.2, {
                     force3D: true,
                     left: "100%",
                     ease: Expo.easeInOut,
                     onComplete: function () {
-                        TweenMax.to($(".loader-wrap"), 1.2, {
+                        TweenMax.to($(".loader-wrap"), 0.25, {
                             force3D: true,
                             left: "100%",
                             ease: Expo.easeInOut,
